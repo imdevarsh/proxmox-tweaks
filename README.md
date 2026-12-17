@@ -1,6 +1,6 @@
 # Proxmox Tweaks
 
-Pick one of 17 palettes or customize a Proxmox VE theme and install it with
+Pick one of 17 light and dark preset pairs or customize a Proxmox VE theme and install it with
 [Stylus](https://add0n.com/stylus.html). The theme applies in your browser.
 The studio uses sample data and never connects to Proxmox or reads credentials.
 
@@ -9,11 +9,27 @@ The studio uses sample data and never connects to Proxmox or reads credentials.
 ## Install the default theme
 
 With Stylus installed, open the `proxmox-tweaks.user.css` release asset and
-confirm **Install style**. The default Aurora theme applies to HTTPS pages on
+confirm **Install style**. The default Aurora theme follows the Proxmox color setting on HTTPS pages on
 port 8006. Use the studio for another palette or a specific hostname.
 
 If you installed a development build with a higher version number, use
 **Reinstall style** to switch to 1.0.0 and reload Proxmox.
+
+## Appearance
+
+**Follow Proxmox** uses the active Proxmox color theme. Light and Dark override
+your operating system. With Proxmox set to Auto, the style follows changes to
+the system appearance without a reload. This works in one Stylus installation
+using the dark stylesheet link on the Proxmox page. No script runs in Proxmox.
+
+- Select the sun or moon tab to preview and edit that palette. Picking a preset
+  selects its matching counterpart by default.
+- Uncheck **Use the same preset for both** to mix presets, for example Glacier
+  for light and Midnight for dark. Custom colors are independent. The font,
+  corner radius and target apply to both.
+- Choose **Always light** or **Always dark** to install a fixed appearance.
+  Existing single-palette links and saved choices keep their original mode.
+  To upgrade, choose **Follow Proxmox** and reinstall once from the studio.
 
 ## Run the studio
 
@@ -93,22 +109,46 @@ root of its domain. To use a custom domain, add one under the Worker's
 
 ## Development
 
-- `public/presets.json` defines each palette in background, surface, accent
+- `public/presets.json` and `public/variants.json` define paired palettes in background, surface, accent
   and text order. The first palette is the default.
 - `public/studio.js` handles previews, editing and link generation.
 - `proxmox.css` targets the desktop Ext JS UI. Changes to Proxmox selectors
   may require updates. Checked on Proxmox VE 9.3.1.
 - `server.js` and `worker.js` share `style.js` to generate self-contained styles at
-  `/styles/<four-hex-colors>/<radius>/<font>/<target>/proxmox-tweaks.user.css`.
+  `/styles/auto/<light>/<dark>/<radius>/<font>/<target>/proxmox-tweaks.user.css`.
+  Fixed links use `light/<palette>` or `dark/<palette>` in place of
+  `auto/<light>/<dark>`. Legacy paths with just `<palette>` also work.
   Lucide icons and the optional Geist font are embedded with their licenses.
-  Bump the UserCSS version when releasing stylesheet updates.
+  The UserCSS version comes from `package.json`.
 - Run `node --test` for the generator and asset tests.
 
 ## Prepare a release
 
-Set `version` in `package.json`, run `pnpm install --frozen-lockfile`,
-`pnpm test` and `pnpm run release`. The `dist/` directory contains the studio ZIP, standalone
-Aurora UserCSS and SHA-256 checksums. Only files listed by the build are included.
+Install development tools with `pnpm install --frozen-lockfile`. For each
+user-facing change, run `pnpm changeset` and commit the generated Markdown
+file with the change. Use `pnpm release:status` to preview pending bumps.
+
+The initial **1.0.0** release already has a [changelog entry](CHANGELOG.md).
+For subsequent releases, run `pnpm release:version` once to consume pending
+changesets. Review and commit the updated version, changelog and removed
+changeset files. This project stays private on npm.
+
+Run `pnpm test` and `pnpm run release` to check the build locally. The build
+writes the studio ZIP, standalone Aurora UserCSS, SHA-256 checksums and release
+notes to `dist/`. It includes only explicitly listed project files.
+
+To publish from a clean, pushed commit on main, run the following commands.
+
+```sh
+tag="v$(node -p "require('./package.json').version")"
+git tag -a "$tag" -m "Proxmox Tweaks $tag"
+git push origin "refs/tags/$tag"
+```
+
+GitHub Actions tests pull requests and pushes to main. A pushed version tag
+also publishes a GitHub release with the latest changelog entry and all three
+downloads. The tag must match the package and changelog versions. Cloudflare
+deployment remains separate.
 
 ## Credits
 

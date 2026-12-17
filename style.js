@@ -22,24 +22,12 @@ function chartRotation(accent) {
   return Math.round((hue + 6) % 6 * 60) - 69
 }
 
-export function usercss(theme, colors, radius, font, target) {
+function variables(colors, radius, font, dark) {
   const [bg, panel, accent, text] = colors
-  const name = Object.keys(theme.presets).find(k => theme.presets[k].join() === colors.join()) || 'Custom'
-  const dark = luminance(panel) < .35
   const foreground = rgb(text)
   const line = '#' + rgb(panel).map((n, i) =>
     Math.round(.14 * foreground[i] + .86 * n).toString(16).padStart(2, '0')).join('')
-  const rule = target === 'standard' ? 'regexp("https://[^/]+:8006/.*")' : `url-prefix("https://${target}/")`
-  return `/* ==UserStyle==
-@name         Proxmox Tweaks
-@namespace    github.com/imdevarsh/proxmox-tweaks
-@version      ${theme.version}
-@homepageURL  https://github.com/imdevarsh/proxmox-tweaks
-@description  Proxmox VE • ${name} theme
-==/UserStyle== */
-
-@-moz-document ${rule} {
-:root:has(body.x-body) {
+  return `{
   color-scheme: ${dark ? 'dark' : 'light'} !important;
   --pt-line: ${line};
   --pt-chart-rotation: ${chartRotation(accent)}deg;
@@ -59,21 +47,55 @@ export function usercss(theme, colors, radius, font, target) {
   --pt-danger: ${dark ? '#ff8287' : '#b42335'};
   --pt-warn: ${dark ? '#ffbc60' : '#984d00'};
 }
-${theme.rules}${font === 'geist' ? theme.geist : ''}
+`
+}
+
+export function usercss(theme, colors, radius, font, target, mode = 'fixed', night) {
+  function title(palette) {
+    return Object.keys(theme.presets).find(k =>
+      [theme.presets[k], theme.variants[k]].some(p => p.join() === palette.join())) || 'Custom'
+  }
+  const name = mode === 'auto' ? title(colors) + ' / ' + title(night) : title(colors)
+  const root = ':root:has(body.x-body)'
+  const dark = mode === 'fixed' ? luminance(colors[1]) < .35 : mode === 'dark'
+  let palette = root + ' ' + variables(colors, radius, font, dark)
+  if (mode === 'auto') {
+    // PVE omits the dark stylesheet in light mode and adds a media
+    // condition to the same link in auto mode. Explicit dark wins over OS.
+    const link = 'head link[rel="stylesheet"][href*="theme-proxmox-dark.css"]'
+    const nightVars = variables(night, radius, font, true)
+    palette += `${root}:has(${link}:not([media])) ${nightVars}@media (prefers-color-scheme: dark) {
+${root}:has(${link}[media*="prefers-color-scheme"]) ${nightVars}}
+`
+  }
+  const rule = target === 'standard' ? 'regexp("https://[^/]+:8006/.*")' : `url-prefix("https://${target}/")`
+  return `/* ==UserStyle==
+@name         Proxmox Tweaks
+@namespace    github.com/imdevarsh/proxmox-tweaks
+@version      ${theme.version}
+@homepageURL  https://github.com/imdevarsh/proxmox-tweaks
+@description  Proxmox VE • ${name} theme
+==/UserStyle== */
+
+@-moz-document ${rule} {
+${palette}${theme.rules}${font === 'geist' ? theme.geist : ''}
 }
 `
 }
 
 export function styleResponse(theme, path, method) {
   if (!['GET', 'HEAD'].includes(method)) return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}})
-  const match = /^\/styles\/((?:[0-9a-f]{6}-){3}[0-9a-f]{6})\/(\d{1,2})\/([a-z]+)\/([a-z0-9][a-z0-9.-]{0,252}(?::\d{1,5})?)\/proxmox-tweaks\.user\.css$/.exec(path)
+  const match = /^\/styles\/(?:(auto|light|dark)\/)?([a-f0-9-]{27})(?:\/([a-f0-9-]{27}))?\/(\d{1,2})\/([a-z]+)\/([a-z0-9][a-z0-9.-]{0,252}(?::\d{1,5})?)\/proxmox-tweaks\.user\.css$/.exec(path)
   if (!match) return new Response(null, {status: 404})
-  const [, palette, radius, font, target] = match
+  const [, mode, palette, night, radius, font, target] = match
+  const valid = /^(?:[0-9a-f]{6}-){3}[0-9a-f]{6}$/
+  if (!valid.test(palette) || (mode === 'auto' ? !night || !valid.test(night) : night))
+    return new Response(null, {status: 400})
   const port = target.split(':')[1]
   if (+radius > 12 || !Object.hasOwn(fonts, font) || (port && (+port < 1 || +port > 65535)))
     return new Response(null, {status: 400})
-  const colors = palette.split('-').map(c => '#' + c)
-  return new Response(method === 'HEAD' ? null : usercss(theme, colors, +radius, font, target), {
+  const decode = value => value.split('-').map(c => '#' + c)
+  return new Response(method === 'HEAD' ? null : usercss(theme, decode(palette), +radius, font, target, mode, night && decode(night)), {
     headers: {
       'Content-Type': 'text/css; charset=utf-8',
       'Cache-Control': 'no-cache',

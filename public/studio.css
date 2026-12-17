@@ -171,8 +171,33 @@ aside {
   border: 1px solid #ffffff21;
   box-shadow: 0 24px 64px #07050d55;
 }
+.modes {
+  padding: 16px 18px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+#policy {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.modes .filters { margin: 12px 0 10px; }
+.modes .filters button { min-width: 0; }
+.modes .filters span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sync {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sync input { accent-color: var(--brand); margin: 0; }
 .tabs {
-  height: 64px;
+  height: 50px;
   border-bottom: 1px solid var(--line);
   padding: 0 22px;
   gap: 18px;
@@ -1328,4 +1353,11 @@ option {
     padding-inline: 3px;
     font-size: 12px;
   }
+}
+
+@media (max-height: 720px) {
+  .modes { padding: 8px 14px; }
+  .modes .filters { margin: 6px 0; }
+  aside { overflow-y: auto; }
+  #gallery, #editor { min-height: 140px; }
 }

@@ -55,6 +55,9 @@ body.x-body {
   .x-window-header {
     border-radius: var(--pt-radius) var(--pt-radius) 0 0 !important;
   }
+  .x-tip .x-tip-body {
+    background-color: transparent !important;
+  }
   :is(.x-title-text, .x-btn-inner, .x-tab-inner, .x-column-header-text) {
     font-weight: 500 !important;
   }
@@ -76,13 +79,19 @@ body.x-body {
     background-color: var(--pt-bg) !important;
   }
 
-  /* Task output and logs use an inline font on a preformatted Ext box.
-     Keep the measured line height for virtual scrolling. */
+  /* Ext uses inline fonts for technical fields such as Notes, Hosts and
+     the QEMU monitor. Keep them distinct from ordinary form controls. */
+  :is(textarea.x-form-text, [style*="monospace" i], pre, code, kbd, samp,
+      .pmx-termlog, .pmx-apt-history-command-text, .pmx-apt-history-changelogs-versions),
   :is([id^="proxmoxLogView-"], [id^="cephLogView-"], [id^="proxmoxJournalView-"])
   .x-panel-body .x-component[id^="box-"] {
     font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
-    font-size: 12px !important;
     font-variant-ligatures: none;
+  }
+  /* Keep the measured line height for virtual scrolling. */
+  :is([id^="proxmoxLogView-"], [id^="cephLogView-"], [id^="proxmoxJournalView-"])
+  .x-panel-body .x-component[id^="box-"] {
+    font-size: 12px !important;
   }
 
   /* Tables and navigation */
@@ -441,12 +450,12 @@ body.x-body {
       background: var(--metric, var(--pt-accent)) !important;
     }
   }
-  /* The grid, data and labels are separate canvas layers. Preserve the
-     original colors on other charts and leave all warning states alone. */
+  /* Ext draws hover markers on the overlay, separately from the series.
+     Rotate both with the legend, leaving labels and the grid untouched. */
   .x-draw-container[id^="proxmoxRRDChart-"] {
     .x-surface[id$="-main"] { opacity: .55; }
     .x-legend-item { border-color: transparent !important; }
-    .x-surface[id$="-series"], .x-legend-item-marker {
+    .x-surface:is([id$="-series"], [id$="-overlay"]), .x-legend-item-marker {
       filter: hue-rotate(var(--pt-chart-rotation));
     }
   }

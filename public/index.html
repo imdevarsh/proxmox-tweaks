@@ -29,16 +29,28 @@
     </header>
     <main>
       <aside>
+        <div class="modes">
+          <div class="row">
+            <label for="policy">Appearance</label>
+            <select id="policy">
+              <option value="auto">Follow Proxmox</option>
+              <option value="light">Always light</option>
+              <option value="dark">Always dark</option>
+            </select>
+          </div>
+          <div id="pair">
+            <div class="filters" role="group" aria-label="Preview and edit">
+              <button data-mode="light"><i data-icon="sun"></i><span>Light</span></button>
+              <button data-mode="dark"><i data-icon="moon"></i><span>Dark</span></button>
+            </div>
+            <label class="sync"><input type="checkbox" id="linked" />Use the same preset for both</label>
+          </div>
+        </div>
         <div class="tabs">
           <button id="presets" aria-pressed="true"><i data-icon="palette"></i>Presets</button>
           <button id="customize" aria-pressed="false"><i data-icon="sliders-horizontal"></i>Customize</button>
         </div>
         <section id="gallery">
-          <div class="filters" aria-label="Filter themes">
-            <button aria-pressed="true" data-mode="all">All</button>
-            <button aria-pressed="false" data-mode="dark"><i data-icon="moon"></i>Dark</button>
-            <button aria-pressed="false" data-mode="light"><i data-icon="sun"></i>Light</button>
-          </div>
           <div id="cards"></div>
         </section>
         <section id="editor" hidden>
@@ -116,8 +128,9 @@
           >.
         </li>
         <li>
-          Choose a preset or customize the colors. Under Customize, set a specific HTTPS host if you use a
-          reverse proxy or a different port.
+          Choose a preset. Follow Proxmox uses your Proxmox color theme, including the system setting in Auto.
+          Use the sun and moon tabs to preview each variant. Uncheck the shared preset to mix two themes.
+          Under Customize, set a specific host if you use a reverse proxy or a different port.
         </li>
         <li>Click <b>Install with Stylus</b> and confirm in the new tab. Reload Proxmox VE.</li>
       </ol>

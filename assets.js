@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 export const files = new Map([
   ['index.html', 'text/html'], ['studio.css', 'text/css'], ['studio.js', 'text/javascript'],
-  ['presets.json', 'application/json'], ['icons.svg', 'image/svg+xml'], ['logo.svg', 'image/svg+xml'],
+  ['variants.json', 'application/json'], ['presets.json', 'application/json'], ['icons.svg', 'image/svg+xml'], ['logo.svg', 'image/svg+xml'],
   ['aurora.svg', 'image/svg+xml'], ['geist.woff2', 'font/woff2'],
   ['geist-LICENSE.txt', 'text/plain'], ['lucide-LICENSE.txt', 'text/plain'],
 ])
@@ -24,6 +24,7 @@ export function loadTheme() {
   return {
     version: JSON.parse(read('package.json')).version,
     presets: JSON.parse(text('presets.json')),
+    variants: JSON.parse(text('variants.json')),
     rules: css + '\n/* ' + text('lucide-LICENSE.txt') + ' */\n',
     geist: `
 /* ${text('geist-LICENSE.txt')} */

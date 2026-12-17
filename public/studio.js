@@ -3,7 +3,9 @@ const all = (selector) => [...document.querySelectorAll(selector)]
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
 all('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)))
 
-const presets = await fetch('/presets.json').then((r) => r.json())
+const [presets, variants] = await Promise.all(
+  ['presets', 'variants'].map(key => fetch('/' + key + '.json').then(r => r.json()))
+)
 const names = Object.keys(presets)
 const colorKeys = ['Background', 'Surface', 'Accent', 'Text']
 const hex = /^#[0-9a-f]{6}$/i
@@ -13,7 +15,7 @@ const fonts = {
   inter: 'Inter, system-ui, sans-serif',
   mono: 'ui-monospace, monospace',
 }
-const initial = { name: names[0], colors: presets[names[0]], radius: 12, font: 'geist', target: 'standard' }
+const initial = { radius: 12, font: 'geist', target: 'standard', policy: 'auto', active: 'dark', linked: true }
 let state
 
 function luminance(color) {
@@ -32,33 +34,47 @@ function validHost(value) {
   const [host, port] = value.split(':')
   return host.length <= 253 && (!port || (+port > 0 && +port < 65536))
 }
+function palette(name, tone) {
+  const colors = scheme(presets[name]) === tone ? presets[name] : variants[name]
+  return { name, colors: [...colors] }
+}
+const current = () => state[state.active]
+const other = () => state.active === 'dark' ? 'light' : 'dark'
+function validPalette(value) {
+  return names.includes(value?.name) && Array.isArray(value.colors) && value.colors.length === 4 &&
+    value.colors.every(c => typeof c === 'string' && hex.test(c) && c.toLowerCase() === c)
+}
 function restore() {
   try {
     const input = location.hash.slice(1) || localStorage.getItem('theme') || ''
     const data = JSON.parse(decodeURIComponent(input))
-    if (
-      names.includes(data.name) &&
-      Array.isArray(data.colors) &&
-      data.colors.length === 4 &&
-      data.colors.every((c) => typeof c === 'string' && hex.test(c) && c.toLowerCase() === c) &&
-      typeof data.font === 'string' &&
-      Object.hasOwn(fonts, data.font) &&
-      Number.isInteger(data.radius) &&
-      data.radius >= 0 &&
-      data.radius <= 12 &&
-      typeof data.target === 'string' &&
-      validHost(data.target)
-    )
-      return data
+    const { radius, font, target } = data
+    if (typeof font === 'string' && Object.hasOwn(fonts, font) &&
+        Number.isInteger(radius) && radius >= 0 && radius <= 12 &&
+        typeof target === 'string' && validHost(target)) {
+      // A previously saved single palette should keep its original appearance.
+      if (validPalette(data)) {
+        const active = scheme(data.colors)
+        const opposite = active === 'light' ? 'dark' : 'light'
+        return { radius, font, target, active, policy: active, linked: true,
+          [active]: {name: data.name, colors: data.colors}, [opposite]: palette(data.name, opposite) }
+      }
+      const {light, dark, active, policy, linked} = data
+      if (validPalette(light) && validPalette(dark) && ['light', 'dark'].includes(active) &&
+          (policy === 'auto' || policy === active) && typeof linked === 'boolean') {
+        return {radius, font, target, active, policy, linked,
+          light: {name: light.name, colors: light.colors}, dark: {name: dark.name, colors: dark.colors}}
+      }
+    }
   } catch {
     /* Invalid links and private browsing use the first preset. */
   }
-  return structuredClone(initial)
+  return { ...initial, light: palette(names[0], 'light'), dark: palette(names[0], 'dark') }
 }
 
 // Each palette gets its own layered landscape, including highlights along the ridges.
 function artwork([bg, , accent], i) {
-  if (i === 0) return '<img class="art" src="/aurora.svg" alt="">'
+  if (i === 0 && state.active === 'dark') return '<img class="art" src="/aurora.svg" alt="">'
   const ridges = [
     [
       'M-5 55 C40 65 76 0 125 20 S175 2 210 3',
@@ -72,8 +88,8 @@ function artwork([bg, , accent], i) {
     ],
     ['M-5 15 C77 74 98 -23 210 24', 'M-5 50 C87 90 110 -8 210 44', 'M-5 50 C100 130 120 7 210 65'],
     ['M-5 40 Q44 -8 90 34 T210 12', 'M-5 55 Q55 8 102 48 T210 30', 'M-5 70 Q64 28 105 64 T210 50'],
-  ][(i - 1) % 4]
-  const light = scheme(presets[names[i]]) === 'light'
+  ][(i + 3) % 4]
+  const light = state.active === 'light'
   const shade = light ? '#1e293b' : bg
   const id = 'art' + i
   const mix = (a, b, n) => 'color-mix(in srgb,' + a + ' ' + n + '%,' + b + ')'
@@ -97,31 +113,45 @@ function artwork([bg, , accent], i) {
   </svg>`
 }
 
-$('#cards').innerHTML = names
-  .map((name, i) => {
-    const colors = presets[name]
-    const tone = scheme(colors)
-    return `<button class="card" data-mode="${tone}" aria-label="${name} (${tone})">
-    <span class="picture">${artwork(colors, i)}
-      <span class="chips">${colors.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
-      <span class="tick">${icon('check')}</span>
-    </span>
-    <span class="card-label">${name}${icon(tone === 'dark' ? 'moon' : 'sun')}</span>
-  </button>`
-  })
-  .join('')
-all('.card').forEach(
-  (card, i) =>
-    (card.onclick = () => {
-      state = { ...initial, name: names[i], colors: [...presets[names[i]]], target: state.target }
+function renderCards() {
+  if ($('#cards').dataset.mode === state.active) return
+  $('#cards').dataset.mode = state.active
+  $('#cards').innerHTML = names
+    .map((name, i) => {
+      const { colors } = palette(name, state.active)
+      const tone = state.active
+      return `<button class="card" data-mode="${tone}" aria-label="${name} (${tone})">
+      <span class="picture">${artwork(colors, i)}
+        <span class="chips">${colors.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
+        <span class="tick">${icon('check')}</span>
+      </span>
+      <span class="card-label">${name}${icon(tone === 'dark' ? 'moon' : 'sun')}</span>
+    </button>`
+    })
+    .join('')
+  all('.card').forEach((card, i) => {
+    card.onclick = () => {
+      state[state.active] = palette(names[i], state.active)
+      if (state.linked) state[other()] = palette(names[i], other())
       render()
-    }),
-)
-function filter(mode) {
-  for (const btn of all('.filters button')) btn.setAttribute('aria-pressed', mode === btn.dataset.mode)
-  for (const card of all('.card')) card.hidden = mode !== 'all' && mode !== card.dataset.mode
+    }
+  })
 }
-all('.filters button').forEach((btn) => (btn.onclick = () => filter(btn.dataset.mode)))
+$('#policy').onchange = e => {
+  state.policy = e.target.value
+  if (state.policy !== 'auto') state.active = state.policy
+  render()
+}
+all('.filters button').forEach(btn => btn.onclick = () => {
+  state.active = btn.dataset.mode
+  render()
+})
+$('#linked').onchange = e => {
+  state.linked = e.target.checked
+  if (state.linked && current().name !== state[other()].name)
+    state[other()] = palette(current().name, other())
+  render()
+}
 function edit(on) {
   $('#gallery').hidden = on
   $('#editor').hidden = !on
@@ -141,17 +171,17 @@ $('#colors').innerHTML = colorKeys
 all('.color').forEach((field, i) => {
   const [picker, input] = field.children
   picker.oninput = () => {
-    state.colors[i] = picker.value
+    current().colors[i] = picker.value
     render()
   }
   input.oninput = () => {
     const value = '#' + input.value.replace(/^#/, '')
     if (hex.test(value)) {
-      state.colors[i] = value.toLowerCase()
+      current().colors[i] = value.toLowerCase()
       render()
     }
   }
-  input.onblur = () => (input.value = state.colors[i])
+  input.onblur = () => (input.value = current().colors[i])
   input.onkeydown = (e) => {
     if (e.key === 'Enter') input.blur()
   }
@@ -165,7 +195,9 @@ $('#font').onchange = (e) => {
   render()
 }
 $('#reset').onclick = () => {
-  state = { ...initial, name: state.name, colors: [...presets[state.name]], target: state.target }
+  state[state.active] = palette(current().name, state.active)
+  state.font = initial.font
+  state.radius = initial.radius
   render()
 }
 const host = $('#host')
@@ -211,7 +243,7 @@ try {
 }
 
 function paintStudio() {
-  const light = (appearance || scheme(state.colors)) === 'light'
+  const light = (appearance || state.active) === 'light'
   document.documentElement.classList.toggle('light', light)
   const button = $('#appearance')
   button.title = light ? 'Use dark studio' : 'Use light studio'
@@ -231,11 +263,23 @@ $('#appearance').onclick = () => {
 
 function render() {
   paintStudio()
-  const { name, colors, radius, font, target } = state
+  renderCards()
+  const { radius, font, target, policy, active } = state
+  const { name, colors } = current()
+  $('#policy').value = policy
+  $('#pair').hidden = policy !== 'auto'
+  $('#linked').checked = state.linked
+  for (const button of all('.filters button')) {
+    const tone = button.dataset.mode
+    button.setAttribute('aria-pressed', tone === active)
+    button.setAttribute('aria-label', 'Edit ' + tone + ' theme')
+    button.querySelector('span').textContent = state[tone].name
+  }
+  const base = palette(name, active).colors
   const custom =
-    radius !== initial.radius || font !== initial.font || colors.some((c, i) => c !== presets[name][i])
+    radius !== initial.radius || font !== initial.font || colors.some((c, i) => c !== base[i])
   const [bg, panel, accent, text] = colors
-  const light = scheme(colors) === 'light'
+  const light = active === 'light'
   const style = $('.frame').style
   for (const [key, val] of Object.entries({
     bg,
@@ -267,16 +311,9 @@ function render() {
   $('#radius').value = radius
   $('output').textContent = radius + 'px'
   $('#font').value = font
-  const path =
-    '/styles/' +
-    colors.map((c) => c.slice(1)).join('-') +
-    '/' +
-    radius +
-    '/' +
-    font +
-    '/' +
-    target +
-    '/proxmox-tweaks.user.css'
+  const encode = tone => state[tone].colors.map(c => c.slice(1)).join('-')
+  const palettes = policy === 'auto' ? encode('light') + '/' + encode('dark') : encode(active)
+  const path = `/styles/${policy}/${palettes}/${radius}/${font}/${target}/proxmox-tweaks.user.css`
   for (const el of all('.install')) el.href = path
   const data = encodeURIComponent(JSON.stringify(state))
   try {
@@ -287,8 +324,7 @@ function render() {
   if (location.hash) history.replaceState(null, '', '#' + sharedTheme())
 }
 function sharedTheme() {
-  const { name, colors, radius, font } = state
-  return encodeURIComponent(JSON.stringify({ name, colors, radius, font, target: 'standard' }))
+  return encodeURIComponent(JSON.stringify({ ...state, target: 'standard' }))
 }
 function load() {
   state = restore()
