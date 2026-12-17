@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pick or design a Proxmox VE theme and install it in your browser with Stylus."
+    />
+    <title>Proxmox Tweaks</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1><img src="/logo.svg" alt="" />Proxmox Tweaks</h1>
+      <nav>
+        <button id="appearance" aria-label="Switch studio appearance"><i data-icon="sun"></i></button>
+        <button id="guide" class="plain" aria-label="Installation guide">
+          <i data-icon="book-open"></i><span>Install guide</span>
+        </button>
+        <button id="code" aria-label="View CSS"><i data-icon="code-xml"></i><span>View CSS</span></button>
+        <a class="button primary install" aria-label="Install with Stylus" target="_blank" rel="noopener"
+          ><i data-icon="download"></i><span>Install<span class="long"> with Stylus</span></span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <div class="tabs">
+          <button id="presets" aria-pressed="true"><i data-icon="palette"></i>Presets</button>
+          <button id="customize" aria-pressed="false"><i data-icon="sliders-horizontal"></i>Customize</button>
+        </div>
+        <section id="gallery">
+          <div class="filters" aria-label="Filter themes">
+            <button aria-pressed="true" data-mode="all">All</button>
+            <button aria-pressed="false" data-mode="dark"><i data-icon="moon"></i>Dark</button>
+            <button aria-pressed="false" data-mode="light"><i data-icon="sun"></i>Light</button>
+          </div>
+          <div id="cards"></div>
+        </section>
+        <section id="editor" hidden>
+          <div class="row">
+            <h2 id="base"></h2>
+            <button id="reset" class="plain"><i data-icon="rotate-ccw"></i>Reset</button>
+          </div>
+          <div id="colors"></div>
+          <p id="warning" hidden>Low text contrast. Try a lighter or darker text color.</p>
+          <div class="row"><label for="radius">Corner radius</label><output for="radius"></output></div>
+          <input id="radius" type="range" min="0" max="12" />
+          <label for="font">Font family</label>
+          <select id="font">
+            <option value="geist">Geist</option>
+            <option value="system">System sans</option>
+            <option value="inter">Inter (if installed)</option>
+            <option value="mono">Monospace</option>
+          </select>
+          <label for="target">Apply to</label>
+          <select id="target">
+            <option value="standard">HTTPS on port 8006</option>
+            <option value="custom">Specific HTTPS host</option>
+          </select>
+          <div id="address" hidden>
+            <input
+              id="host"
+              aria-label="Host and optional port"
+              placeholder="pve.example.com:8006"
+              spellcheck="false"
+              autocomplete="off"
+            />
+            <p>Direct installs send this hostname to the studio for installation and updates. Use View CSS to copy or download privately. Shared links omit the host.</p>
+          </div>
+        </section>
+      </aside>
+      <section class="stage">
+        <div class="workspace">
+          <div class="row tools">
+            <h2><span class="dot"></span>Live preview</h2>
+            <div class="actions">
+              <label class="view">
+                <i data-icon="monitor"></i>
+                <select id="screen" aria-label="Preview screen">
+                  <option>Dashboard</option>
+                  <option>Storage</option>
+                  <option>Login</option>
+                </select>
+                <i data-icon="chevron-down"></i>
+              </label>
+              <button id="expand" aria-label="Expand preview" title="Expand preview">
+                <i data-icon="maximize-2"></i>
+              </button>
+            </div>
+          </div>
+          <div class="frame">
+            <div id="preview" role="img" aria-label="Simulated Proxmox dashboard"></div>
+          </div>
+          <div class="row caption">
+            <div><span id="accent"></span><strong id="theme"></strong><span id="mode"></span></div>
+            <button id="share" class="plain"><i data-icon="link-2"></i>Copy theme link</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="instructions" aria-labelledby="guide-title">
+      <div class="row">
+        <h2 id="guide-title">Install your theme</h2>
+        <button class="close plain" aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <ol>
+        <li>
+          Install the
+          <a href="https://add0n.com/stylus.html" target="_blank" rel="noopener"
+            >Stylus browser extension <i data-icon="arrow-up-right"></i></a
+          >.
+        </li>
+        <li>
+          Choose a preset or customize the colors. Under Customize, set a specific HTTPS host if you use a
+          reverse proxy or a different port.
+        </li>
+        <li>Click <b>Install with Stylus</b> and confirm in the new tab. Reload Proxmox VE.</li>
+      </ol>
+      <p>
+        If the file opens as text, use View CSS to copy it into a new Stylus UserCSS style. To switch themes,
+        select <b>Reinstall style</b> in Stylus.
+      </p>
+      <a class="button primary install" aria-label="Install with Stylus" target="_blank" rel="noopener"
+        ><i data-icon="download"></i>Install with Stylus</a
+      >
+    </dialog>
+    <dialog id="source" aria-labelledby="source-title">
+      <div class="row">
+        <h2 id="source-title">Proxmox Tweaks · UserCSS</h2>
+        <button class="close plain" aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <textarea readonly spellcheck="false" aria-label="Generated UserCSS"></textarea>
+      <div class="actions">
+        <a class="button" id="download" download="proxmox-tweaks.user.css"
+          ><i data-icon="download"></i>Download</a
+        ><button class="primary" id="copy"><i data-icon="copy"></i>Copy CSS</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

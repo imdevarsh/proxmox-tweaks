@@ -1,0 +1,11 @@
+.env
+.env.*
+*.swp
+*.swo
+__pycache__/
+.venv/
+dist/
+node_modules/
+.wrangler/
+.dev.vars*
+.generated/

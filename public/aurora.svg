@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="silk" x1="18%" y1="0%" x2="79%" y2="49%">
+      <stop stop-color="#020713"/>
+      <stop offset=".16" stop-color="#080f26"/>
+      <stop offset=".24" stop-color="#101c50"/>
+      <stop offset=".32" stop-color="#293885"/>
+      <stop offset=".35" stop-color="#747ce6"/>
+      <stop offset=".38" stop-color="#303696"/>
+      <stop offset=".46" stop-color="#272377"/>
+      <stop offset=".53" stop-color="#7662d1"/>
+      <stop offset=".57" stop-color="#cdc0ff"/>
+      <stop offset=".6" stop-color="#9181ef"/>
+      <stop offset=".66" stop-color="#5344c3"/>
+      <stop offset=".72" stop-color="#ac83fb"/>
+      <stop offset=".88" stop-color="#eda1fc"/>
+      <stop offset="1" stop-color="#ac66e2"/>
+    </linearGradient>
+    <linearGradient id="gleam">
+      <stop stop-color="#171c42" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#7361e5" stop-opacity=".6"/>
+      <stop offset=".57" stop-color="#b0caff" stop-opacity=".87"/>
+      <stop offset=".63" stop-color="#ddbeff"/>
+      <stop offset=".68" stop-color="#9a74ec" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#3e0d7a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="flow" x="-20%" width="140%" y="-20%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence baseFrequency=".003 .0016" numOctaves="3" seed="31" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="560" xChannelSelector="R" yChannelSelector="B"/>
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="shade" x1="0%" y1="0%" x2="15%" y2="100%">
+      <stop stop-color="#060818" stop-opacity=".02"/>
+      <stop offset=".56" stop-color="#080919" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#080710" stop-opacity=".95"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0a0815"/>
+  <g filter="url(#flow)">
+    <rect x="-300" y="-300" width="2200" height="1750" fill="url(#silk)"/>
+    <g fill="url(#gleam)">
+      <path d="M480 -200 Q780 200 160 930 L-50 970 Q560 180 390 -250Z"/>
+      <path d="M865 -200 C1200 190 0 560 920 1360 H600 C250 560 965 270 755 -200Z"/>
+      <path d="M920 -230 Q1350 0 790 600 Q1180 55 780 -200Z"/>
+      <path d="M1140 -220 Q1700 180 940 880 Q1540 200 960 -220Z"/>
+      <path d="M1580 -340 Q1970 220 1140 520 Q1700 120 1440 -340Z"/>
+    </g>
+  </g>
+  <rect width="100%" height="100%" fill="url(#shade)"/>
+</svg>

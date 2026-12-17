@@ -1,0 +1,20 @@
+{
+  "name": "proxmox-tweaks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "dev": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev",
+    "deploy": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler deploy",
+    "release": "node release.js"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "wrangler": "^4.175.0"
+  }
+}

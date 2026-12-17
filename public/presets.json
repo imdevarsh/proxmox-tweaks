@@ -1,0 +1,19 @@
+{
+  "Aurora":    ["#1f1e24", "#2a292f", "#c2a6ff", "#f8f7fb"],
+  "Ember":     ["#101012", "#19191c", "#ff783e", "#f5f5f6"],
+  "Midnight":  ["#10101d", "#1a192c", "#a490ff", "#f4f1ff"],
+  "Glacier":   ["#f1f5fb", "#ffffff", "#2466ce", "#122338"],
+  "Forest":    ["#091713", "#12251f", "#48d6a0", "#ecf8f3"],
+  "Rosé":      ["#20151d", "#2b1e28", "#f490b5", "#fdf0f6"],
+  "Nord":      ["#232934", "#2e3542", "#89c5e0", "#eceff4"],
+  "Sandstone": ["#f1ebe2", "#fffdf8", "#ad5920", "#37271d"],
+  "Graphite":  ["#101113", "#1c1d21", "#cfd2db", "#f8f9fb"],
+  "Tokyo":     ["#141626", "#20233a", "#699fff", "#ebeefa"],
+  "Lavender":  ["#f0ebfa", "#fdfbff", "#8658da", "#2a2142"],
+  "Solar":     ["#181612", "#22201a", "#ffc45b", "#f7f5ed"],
+  "Lagoon":    ["#08191e", "#10252d", "#27cbe3", "#e9fcff"],
+  "Sage":      ["#e7eee6", "#fcfffa", "#367748", "#1e3022"],
+  "Crimson":   ["#1a1013", "#281c21", "#ff5368", "#fdf2f3"],
+  "Blossom":   ["#faebf0", "#fffbfd", "#c2396f", "#351d26"],
+  "Paper":     ["#f2f2f4", "#ffffff", "#26272b", "#17171b"]
+}
