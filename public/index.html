@@ -50,6 +50,16 @@
     <header>
       <h1><img src="/logo.svg" alt="" />Proxmox Tweaks</h1>
       <nav>
+        <a
+          class="button github"
+          href="https://github.com/imdevarsh/proxmox-tweaks"
+          target="_blank"
+          rel="noopener"
+          aria-label="Star on GitHub"
+          title="Star on GitHub"
+        >
+          <i data-icon="star"></i><span>Star on GitHub</span>
+        </a>
         <button id="appearance" aria-label="Switch studio appearance">
           <i data-icon="sun"></i>
         </button>
@@ -117,7 +127,7 @@
       <section class="stage">
         <div class="workspace">
           <div class="row tools">
-            <h2><span class="dot"></span>Live preview</h2>
+            <h2><span class="dot"></span>Theme preview</h2>
             <div class="actions">
               <label class="view">
                 <i data-icon="monitor"></i>
@@ -143,6 +153,10 @@
         </div>
       </section>
     </main>
+    <footer>
+      Proxmox Tweaks is an independent community project. It is not affiliated with, sponsored by,
+      or endorsed by Proxmox Server Solutions GmbH.
+    </footer>
     <dialog id="instructions" aria-labelledby="guide-title">
       <div class="row">
         <h2 id="guide-title">Install your theme</h2>
@@ -211,8 +225,10 @@
             details.
           </p>
           <p id="privacy">
-            Installation and updates send the listed hostnames to the studio.
-            <button type="button" id="private-css">View CSS</button> to copy or download privately.
+            While userstyle installation and updates do send the listed hostnames to our servers, we
+            do not gain access to your servers.
+            <button type="button" id="private-css">View CSS</button> to copy or download privately,
+            however updates will not be automatic.
           </p>
         </div>
         <div class="actions">

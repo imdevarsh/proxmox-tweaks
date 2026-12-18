@@ -342,4 +342,7 @@
   <path d="m21 3-9 9" />
   <path d="M15 3h6v6" />
 </symbol>
+<symbol id="star" viewBox="0 0 24 24">
+  <path d="m12 2 3.1 6.4 7 1-5.05 4.95 1.2 7L12 18l-6.25 3.35 1.2-7L1.9 9.4l7-1Z" />
+</symbol>
 </svg>

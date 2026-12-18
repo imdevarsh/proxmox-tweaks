@@ -1,8 +1,15 @@
 # Proxmox Tweaks
 
+[Try it now!](https://proxmox-tweaks.devarsh.me/)
+
 Pick one of 17 light and dark preset pairs or customize a Proxmox VE theme and install it with
 [Stylus](https://add0n.com/stylus.html). The theme applies in your browser.
 The studio uses sample data and never connects to Proxmox or reads credentials.
+
+> Proxmox Tweaks is an independent community project. It is not affiliated with,
+> sponsored by, or endorsed by Proxmox Server Solutions GmbH.
+
+> This project was inspired by [Coolify Tweaks](https://coolify-tweaks.techwithanirudh.com/).
 
 ![Proxmox Tweaks studio showing the Aurora preset with sample data](docs/studio.png)
 
@@ -160,6 +167,5 @@ deployment remains separate.
 
 ## Credits
 
-Proxmox Tweaks is an independent community project.
 The studio bundles [Geist](public/geist-LICENSE.txt) and
 [Lucide icons](public/lucide-LICENSE.txt).
