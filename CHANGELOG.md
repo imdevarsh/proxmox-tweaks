@@ -1,5 +1,15 @@
 # Proxmox Tweaks
 
+## 1.2.0
+
+### Minor Changes
+
+- e4f5593: Serve customized styles from the latest GitHub release with a local fallback.
+
+### Patch Changes
+
+- f75ca39: Update all 17 presets in light and dark mode with distinct CPU, memory and disk colours and matching colours for sidebars, selections, borders, status indicators, icons and scrollbars.
+
 ## 1.1.0
 
 ### Minor Changes
