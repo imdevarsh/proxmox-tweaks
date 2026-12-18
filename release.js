@@ -54,7 +54,10 @@ const artifacts = {
   ),
 }
 mkdirSync('dist', { recursive: true })
-writeFileSync('dist/RELEASE.md', notes + '\n')
+writeFileSync(
+  'dist/RELEASE.md',
+  '**In most cases, you should install Proxmox Tweaks from [the website](https://proxmox-tweaks.devarsh.me/).**\n\n' + notes + '\n',
+)
 let sums = ''
 for (const [file, data] of Object.entries(artifacts)) {
   writeFileSync('dist/' + file, data)
