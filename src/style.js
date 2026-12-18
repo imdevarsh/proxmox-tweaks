@@ -133,29 +133,35 @@ export function styleResponse(theme, path, method) {
     return new Response(null, { status: 400 })
   if (!validLayout(layout) || +radius > 12 || !Object.hasOwn(fonts, font) || !validTarget(target))
     return new Response(null, { status: 400 })
-  const decode = value => value.split('-').map(c => (c === 'a' ? null : '#' + c))
-  return new Response(
-    method === 'HEAD'
-      ? null
-      : usercss(
-          theme,
-          decode(palette),
-          +radius,
-          font,
-          target,
-          mode,
-          night && decode(night),
-          layout,
-        ),
-    {
-      headers: {
-        'Content-Type': 'text/css; charset=utf-8',
-        'Cache-Control': 'no-cache',
-        'Referrer-Policy': 'no-referrer',
-        'X-Content-Type-Options': 'nosniff',
+  // Resolve the release only after validation. HEAD needs no stylesheet.
+  if (typeof theme === 'function' && method === 'GET') return theme().then(render)
+  return render(theme)
+
+  function render(theme) {
+    const decode = value => value.split('-').map(c => (c === 'a' ? null : '#' + c))
+    return new Response(
+      method === 'HEAD'
+        ? null
+        : usercss(
+            theme,
+            decode(palette),
+            +radius,
+            font,
+            target,
+            mode,
+            night && decode(night),
+            layout,
+          ),
+      {
+        headers: {
+          'Content-Type': 'text/css; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          'Referrer-Policy': 'no-referrer',
+          'X-Content-Type-Options': 'nosniff',
+        },
       },
-    },
-  )
+    )
+  }
 }
 
 // The six digits encode density, type size, shadows, buttons, stripes and branding.

@@ -155,7 +155,13 @@ root of its domain. To use a custom domain, add one under the Worker's
   Fixed links use `light/<palette>` or `dark/<palette>` in place of
   `auto/<light>/<dark>`. Legacy paths with just `<palette>` also work.
   Lucide icons and the optional Geist font are embedded with their licenses.
-  The UserCSS version comes from `package.json`.
+  For valid stylesheet GET requests, both servers fetch `theme.json` from the
+  latest GitHub release and cache it for five minutes per process or Worker
+  isolate. Only the fixed asset URL goes to GitHub. The bundle contains the
+  release version, CSS, font, licenses and preset pairs. If unavailable or
+  invalid, the server uses its last good bundle or the local build and retries
+  on a request after one minute. This also covers releases before `theme.json`.
+  The studio UI and generator code still require a deployment to change.
 - Run `node --test` for the generator and asset tests in `tests/`.
 - `scripts/build.js` stages Worker assets and `scripts/release.js` packages releases.
 
@@ -171,7 +177,7 @@ changesets. Review and commit the updated version, changelog and removed
 changeset files. This project stays private on npm.
 
 Run `pnpm test` and `pnpm run release` to check the build locally. The build
-writes the studio ZIP, standalone Aurora UserCSS, SHA-256 checksums and release
+writes the studio ZIP, standalone Aurora UserCSS, theme.json, SHA-256 checksums and release
 notes to `dist/`. It includes only explicitly listed project files.
 
 To publish from a clean, pushed commit on main, run the following commands.
@@ -183,7 +189,7 @@ git push origin "refs/tags/$tag"
 ```
 
 GitHub Actions tests pull requests and pushes to main. A pushed version tag
-also publishes a GitHub release with the latest changelog entry and all three
+also publishes a GitHub release with the latest changelog entry and all four
 downloads. The tag must match the package and changelog versions. Cloudflare
 deployment remains separate.
 

@@ -33,6 +33,8 @@ const sources = [
   'scripts/build.js',
   'scripts/release.js',
   'src/server.js',
+  'src/release.js',
+  'tests/release.test.js',
   'src/style.js',
   'tests/style.test.js',
   'src/worker.js',
@@ -44,6 +46,7 @@ const sources = [
 if (existsSync('LICENSE')) sources.push('LICENSE')
 const archive = Object.fromEntries(sources.map(path => [name + '/' + path, read(path)]))
 const artifacts = {
+  'theme.json': JSON.stringify(theme),
   [name + '.zip']: zipSync(archive),
   'proxmox-tweaks.user.css': usercss(
     theme,

@@ -1,5 +1,8 @@
-import theme from '../.generated/theme.json'
+import { latestTheme } from './release.js'
+import bundled from '../.generated/theme.json'
 import { styleResponse } from './style.js'
+
+const theme = latestTheme(bundled)
 
 // Workers Static Assets serves matching files before invoking this handler.
 export default {

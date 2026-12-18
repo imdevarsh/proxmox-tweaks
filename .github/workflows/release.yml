@@ -41,6 +41,7 @@ jobs:
           path: |
             dist/proxmox-tweaks-*.zip
             dist/proxmox-tweaks.user.css
+            dist/theme.json
             dist/SHA256SUMS
             dist/RELEASE.md
           if-no-files-found: error
@@ -62,4 +63,4 @@ jobs:
           sha256sum --check SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "Proxmox Tweaks $GITHUB_REF_NAME" --notes-file RELEASE.md \
-            proxmox-tweaks-*.zip proxmox-tweaks.user.css SHA256SUMS
+            proxmox-tweaks-*.zip proxmox-tweaks.user.css theme.json SHA256SUMS
