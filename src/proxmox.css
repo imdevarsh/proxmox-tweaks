@@ -335,6 +335,29 @@ body.x-body {
   .x-mask:not(.x-mask-transparent) {
     background-color: rgb(0 0 0 / 42%) !important;
   }
+  /* Ext can float a loading mask outside the card it covers. */
+  .x-mask:has(.x-mask-msg) {
+    border-radius: var(--pt-radius) !important;
+  }
+  /* Paint one rounded surface across Ext's nested message boxes. */
+  .x-mask-msg {
+    overflow: hidden;
+    padding: 10px 16px !important;
+    background: var(--pt-panel) !important;
+    border: 1px solid var(--pt-line) !important;
+    box-shadow: 0 4px 14px -4px var(--pt-shadow) !important;
+
+    .x-mask-msg-inner,
+    .x-mask-msg-text {
+      background-color: transparent !important;
+      border: 0 !important;
+      border-radius: inherit;
+    }
+    .x-mask-msg-text {
+      font-family: var(--pt-font) !important;
+      font-weight: 500;
+    }
+  }
   .x-tool-disabled .x-mask {
     background: transparent !important;
   }

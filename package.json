@@ -12,7 +12,7 @@
     "check": "pnpm run format:check && pnpm test",
     "start": "node src/server.js",
     "test": "node --test",
-    "dev": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false cf dev",
+    "dev": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false cf dev -- --var LOCAL_THEME:true",
     "deploy": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false cf deploy",
     "changeset": "changeset",
     "release:status": "changeset status --allow-no-changes",

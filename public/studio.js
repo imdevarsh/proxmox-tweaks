@@ -696,7 +696,7 @@ function screen() {
     <span class="login-actions">Save User name <span class="p-button solid">Login</span></span></div>`
     : dashboard() +
       ($('#screen').value === 'Dialog'
-        ? `<div class="veil"><div class="panel login"><strong>Reboot VM 100</strong><p>Reboot ubuntu now? Active sessions will disconnect.</p><div class="row"><span class="p-button">Cancel</span><span class="p-button solid">Reboot</span></div></div></div>`
+        ? `<div class="veil"><div class="panel login"><strong>Reboot VM 100</strong><p>Reboot ubuntu now? Active sessions will disconnect.</p><div class="dialog-actions"><span class="p-button">Cancel</span><span class="p-button solid">Reboot</span></div></div></div>`
         : '')
 }
 $('#screen').onchange = screen

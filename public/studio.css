@@ -785,7 +785,7 @@ textarea {
 .axis,
 .ok,
 .login strong,
-.login div {
+.login-fields div {
   display: flex;
   align-items: center;
   gap: 0.65cqw;
@@ -803,7 +803,7 @@ textarea {
 }
 .p-search,
 .p-button,
-.login div {
+.login-fields div {
   border: 1px solid var(--edge);
   border-radius: var(--s);
   height: 3.22cqw;
@@ -1138,8 +1138,15 @@ textarea {
   border: 1px solid var(--sub);
   border-radius: min(var(--radius), 0.4cqw);
 }
-.login .solid {
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65cqw;
+}
+.login-actions .solid {
   margin-left: auto;
+}
+.login .solid {
   min-width: 8cqw;
   justify-content: center;
 }

@@ -119,6 +119,9 @@ pnpm run check
 pnpm dev
 ```
 
+Both `pnpm start` and `pnpm dev` use local theme files without contacting GitHub.
+Restart `pnpm start` after edits. The development Worker rebuilds watched assets automatically.
+
 Run `pnpm format` to format JavaScript, HTML, and CSS with Prettier.
 Use `pnpm format:check`
 to check formatting without writing files. `pnpm run check` runs the formatting
@@ -155,11 +158,11 @@ root of its domain. To use a custom domain, add one under the Worker's
   Fixed links use `light/<palette>` or `dark/<palette>` in place of
   `auto/<light>/<dark>`. Legacy paths with just `<palette>` also work.
   Lucide icons and the optional Geist font are embedded with their licenses.
-  For valid stylesheet GET requests, both servers fetch `theme.json` from the
-  latest GitHub release and cache it for five minutes per process or Worker
+  For valid stylesheet GET requests, the deployed Worker fetches `theme.json` from the
+  latest GitHub release and caches it for five minutes per Worker
   isolate. Only the fixed asset URL goes to GitHub. The bundle contains the
   release version, CSS, font, licenses and preset pairs. If unavailable or
-  invalid, the server uses its last good bundle or the local build and retries
+  invalid, the Worker uses its last good bundle or the local build and retries
   on a request after one minute. This also covers releases before `theme.json`.
   The studio UI and generator code still require a deployment to change.
 - Run `node --test` for the generator and asset tests in `tests/`.
