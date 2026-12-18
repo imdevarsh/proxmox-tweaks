@@ -1,5 +1,11 @@
 # Proxmox Tweaks
 
+## 1.2.1
+
+### Patch Changes
+
+- 9a4d85b: Use local theme files in both development servers while keeping release updates enabled for deployed Workers.
+
 ## 1.2.0
 
 ### Minor Changes
