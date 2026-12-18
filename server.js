@@ -3,10 +3,14 @@ import { parseArgs } from 'node:util'
 import { files, loadTheme, read } from './assets.js'
 import { styleResponse } from './style.js'
 
-const { values: { host, port } } = parseArgs({ options: {
-  host: { type: 'string', default: '127.0.0.1' },
-  port: { type: 'string', default: '8080' },
-}})
+const {
+  values: { host, port },
+} = parseArgs({
+  options: {
+    host: { type: 'string', default: '127.0.0.1' },
+    port: { type: 'string', default: '8080' },
+  },
+})
 const theme = loadTheme()
 const assets = new Map([...files.keys()].map(name => [name, read('public/' + name)]))
 createServer(async (req, res) => {
@@ -16,7 +20,7 @@ createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Cache-Control', 'no-cache')
   if (assets.has(file) && ['GET', 'HEAD'].includes(req.method)) {
-    res.writeHead(200, {'Content-Type': files.get(file)})
+    res.writeHead(200, { 'Content-Type': files.get(file) })
     return res.end(assets.get(file))
   }
   const response = styleResponse(theme, path, req.method)

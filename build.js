@@ -5,4 +5,7 @@ import { files, loadTheme, read } from './assets.js'
 mkdirSync('.generated/public', { recursive: true })
 for (const file of files.keys()) writeFileSync('.generated/public/' + file, read('public/' + file))
 writeFileSync('.generated/theme.json', JSON.stringify(loadTheme()))
-writeFileSync('.generated/public/_headers', '/*\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n')
+writeFileSync(
+  '.generated/public/_headers',
+  '/*\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n',
+)

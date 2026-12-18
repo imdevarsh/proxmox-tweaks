@@ -26,23 +26,39 @@ for (const [name, colors] of Object.entries(theme.presets)) {
     assert.doesNotMatch(css, /pt-icon\(|url\(["']?https?:\/\//)
     const [bg, panel, accent, text] = colors
     const fg = css.match(/--pt-on-accent: (#[a-f0-9]+);/)[1]
-    for (const pair of [[bg, text], [panel, text], [accent, fg === '#fff' ? '#ffffff' : fg]]) {
-      const [low, high] = pair.map(luminance).sort((a,b) => a-b)
-      assert.ok((high + .05) / (low + .05) >= 4.5)
+    for (const pair of [
+      [bg, text],
+      [panel, text],
+      [accent, fg === '#fff' ? '#ffffff' : fg],
+    ]) {
+      const [low, high] = pair.map(luminance).sort((a, b) => a - b)
+      assert.ok((high + 0.05) / (low + 0.05) >= 4.5)
     }
   })
 }
 test('custom settings and hostname', async () => {
   const url = path(['#eeeeee', '#ffffff', '#123456', '#121212'], 0, 'mono', 'pve.example:8443')
   const css = await styleResponse(theme, url, 'GET').text()
-  for (const token of ['url-prefix("https://pve.example:8443/")', 'color-scheme: light',
-    '--pt-radius: 0px', '--pt-on-accent: #fff', 'ui-monospace']) assert.ok(css.includes(token))
+  for (const token of [
+    'url-prefix("https://pve.example:8443/")',
+    'color-scheme: light',
+    '--pt-radius: 0px',
+    '--pt-on-accent: #fff',
+    'ui-monospace',
+  ])
+    assert.ok(css.includes(token))
   assert.doesNotMatch(css, /data:font/)
   assert.equal(css.split('{').length, css.split('}').length)
 })
 test('reject malformed paths, invalid options and writes', () => {
-  for (const options of [[13], [0,'constructor'], [0,'mono','pve:65536'], [0,'mono','pve:0'],
-    [0,'mono','pve") {} /*'], [0,'mono','bad%22']]) {
+  for (const options of [
+    [13],
+    [0, 'constructor'],
+    [0, 'mono', 'pve:65536'],
+    [0, 'mono', 'pve:0'],
+    [0, 'mono', 'pve") {} /*'],
+    [0, 'mono', 'bad%22'],
+  ]) {
     assert.ok(styleResponse(theme, path(undefined, ...options), 'GET').status >= 400)
   }
   assert.equal(styleResponse(theme, path(), 'POST').status, 405)
@@ -53,18 +69,24 @@ test('only named assets are public', () => {
     assert.ok(!files.has(name))
     assert.equal(styleResponse(theme, '/' + name, 'GET').status, 404)
   }
-  for (const [, name] of read('public/index.html').toString().matchAll(/(?:src|href)="\/([^"]+)"/g))
+  for (const [, name] of read('public/index.html')
+    .toString()
+    .matchAll(/(?:src|href)="\/([^"]+)"/g))
     assert.ok(files.has(name))
 })
 
 test('every preset has a legible counterpart of the opposite tone', () => {
   assert.deepEqual(Object.keys(theme.variants), Object.keys(theme.presets))
   for (const [name, [bg, panel, accent, text]] of Object.entries(theme.variants)) {
-    assert.notEqual(luminance(panel) < .35, luminance(theme.presets[name][1]) < .35, name)
-    const fg = luminance(accent) > .18 ? '#080808' : '#ffffff'
-    for (const pair of [[bg, text], [panel, text], [accent, fg]]) {
+    assert.notEqual(luminance(panel) < 0.35, luminance(theme.presets[name][1]) < 0.35, name)
+    const fg = luminance(accent) > 0.18 ? '#080808' : '#ffffff'
+    for (const pair of [
+      [bg, text],
+      [panel, text],
+      [accent, fg],
+    ]) {
       const [low, high] = pair.map(luminance).sort((a, b) => a - b)
-      assert.ok((high + .05) / (low + .05) >= 4.5, name)
+      assert.ok((high + 0.05) / (low + 0.05) >= 4.5, name)
     }
   }
 })
@@ -73,12 +95,23 @@ test('auto styles include both palettes, one font and one ruleset', async () => 
   const light = path(theme.presets.Glacier).split('/')[2]
   const url = path(theme.presets.Midnight).replace('/styles/', '/styles/auto/' + light + '/')
   const css = await styleResponse(theme, url, 'GET').text()
-  for (const token of ['Glacier / Midnight', '#f1f5fb', '#10101d', 'theme-proxmox-dark.css',
-    '@media (prefers-color-scheme: dark)', ':not([media])']) assert.ok(css.includes(token))
+  for (const token of [
+    'Glacier / Midnight',
+    '#f1f5fb',
+    '#10101d',
+    'theme-proxmox-dark.css',
+    '@media (prefers-color-scheme: dark)',
+    ':not([media])',
+  ])
+    assert.ok(css.includes(token))
   assert.equal(css.split('@font-face').length, 2)
   assert.equal(css.split(theme.rules).length, 2)
   assert.equal(css.split('{').length, css.split('}').length)
-  for (const bad of [url.replace('auto', 'light'), url.replace(light + '/', ''), url.replace('auto', 'wrong')])
+  for (const bad of [
+    url.replace('auto', 'light'),
+    url.replace(light + '/', ''),
+    url.replace('auto', 'wrong'),
+  ])
     assert.ok(styleResponse(theme, bad, 'GET').status >= 400)
 })
 
@@ -98,8 +131,12 @@ test('one installation covers exactly the selected machines, including private e
   assert.equal(response.status, 200)
   assert.equal(styleResponse(theme, url, 'HEAD').status, 200)
   const css = await response.text()
-  assert.ok(css.includes('@-moz-document url-prefix("https://pve1.example.com/"), ' +
-    'url-prefix("https://pve2.example.com/"), url-prefix("https://192.168.1.100:8443/") {'))
+  assert.ok(
+    css.includes(
+      '@-moz-document url-prefix("https://pve1.example.com/"), ' +
+        'url-prefix("https://pve2.example.com/"), url-prefix("https://192.168.1.100:8443/") {',
+    ),
+  )
   assert.ok(!css.includes(targetRule('standard')))
   const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
   assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
@@ -108,17 +145,34 @@ test('one installation covers exactly the selected machines, including private e
 test('normalize equivalent domains and reject malformed or duplicate lists', () => {
   assert.equal(normalizeHost(' HTTPS://PVE.example:443/ '), 'pve.example')
   assert.equal(normalizeHost('pve.example:08443'), 'pve.example:8443')
-  for (const target of ['pve,pve', 'pve,', ',pve', 'a,,b', 'a,b:65536', 'a,b:0',
-    'a,standard', 'a,b:443', 'a,b..example', 'a,b/path']) {
-    assert.ok(styleResponse(theme, path(undefined, 12, 'system', target), 'GET').status >= 400, target)
+  for (const target of [
+    'pve,pve',
+    'pve,',
+    ',pve',
+    'a,,b',
+    'a,b:65536',
+    'a,b:0',
+    'a,standard',
+    'a,b:443',
+    'a,b..example',
+    'a,b/path',
+  ]) {
+    assert.ok(
+      styleResponse(theme, path(undefined, 12, 'system', target), 'GET').status >= 400,
+      target,
+    )
   }
 })
 
 test('mixed protocols match exact origins and preserve private export rules', async () => {
   const target = 'pve.example,http~pve.example,http~192.168.1.100:8080'
   const css = await styleResponse(theme, path(undefined, 12, 'system', target), 'GET').text()
-  assert.ok(css.includes('@-moz-document url-prefix("https://pve.example/"), ' +
-    'url-prefix("http://pve.example/"), url-prefix("http://192.168.1.100:8080/") {'))
+  assert.ok(
+    css.includes(
+      '@-moz-document url-prefix("https://pve.example/"), ' +
+        'url-prefix("http://pve.example/"), url-prefix("http://192.168.1.100:8080/") {',
+    ),
+  )
   const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
   assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
   assert.equal(normalizeHost('HTTP://PVE.example:80/path?token=secret#tab'), 'http~pve.example')
@@ -135,8 +189,12 @@ test('port 8006 coverage can be combined with custom HTTP and HTTPS hosts', asyn
   const response = styleResponse(theme, path(undefined, 12, 'system', target), 'GET')
   assert.equal(response.status, 200)
   const css = await response.text()
-  assert.ok(css.includes('@-moz-document regexp("https://[^/]+:8006/.*"), ' +
-    'url-prefix("https://pve.example/"), url-prefix("http://lab:8080/") {'))
+  assert.ok(
+    css.includes(
+      '@-moz-document regexp("https://[^/]+:8006/.*"), ' +
+        'url-prefix("https://pve.example/"), url-prefix("http://lab:8080/") {',
+    ),
+  )
   const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
   assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
   for (const bad of ['', 'standard,', 'standard,standard', 'standard,pve,pve']) {

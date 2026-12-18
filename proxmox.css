@@ -19,10 +19,27 @@ body.x-body {
   scrollbar-color: var(--pt-line) transparent;
   accent-color: var(--pt-accent);
 
-  &, :is(.x-grid-item, .x-column-header, .x-panel-body, .x-window-body, .x-form-text,
-     .x-form-display-field, .x-form-item-label, .x-toolbar-text, .x-fieldset-header-text,
-     .x-form-cb-label, .x-menu-item-text, .x-title-text, .x-btn-inner, .x-tab-inner,
-     .x-treelist-item-text, .x-boundlist-item, .x-tip-body, .x-progress-text) {
+  &,
+  :is(
+    .x-grid-item,
+    .x-column-header,
+    .x-panel-body,
+    .x-window-body,
+    .x-form-text,
+    .x-form-display-field,
+    .x-form-item-label,
+    .x-toolbar-text,
+    .x-fieldset-header-text,
+    .x-form-cb-label,
+    .x-menu-item-text,
+    .x-title-text,
+    .x-btn-inner,
+    .x-tab-inner,
+    .x-treelist-item-text,
+    .x-boundlist-item,
+    .x-tip-body,
+    .x-progress-text
+  ) {
     font-family: var(--pt-font) !important;
   }
 
@@ -31,23 +48,57 @@ body.x-body {
     background-color: var(--pt-bg) !important;
     border-color: var(--pt-line) !important;
   }
-  :is(.x-panel-body, .x-toolbar, .x-treelist, .x-window, .x-window-body,
-      .x-menu, .x-menu-body, .x-boundlist, .x-grid-empty, .x-tip, .x-tip-body,
-      .x-mask-msg, .x-legend-container, .x-legend-item, .x-datepicker, .x-monthpicker,
-      .x-monthpicker-buttons, .x-datepicker-footer, .x-grid-group-hd, .x-dd-drag-proxy) {
+  :is(
+    .x-panel-body,
+    .x-toolbar,
+    .x-treelist,
+    .x-window,
+    .x-window-body,
+    .x-menu,
+    .x-menu-body,
+    .x-boundlist,
+    .x-grid-empty,
+    .x-tip,
+    .x-tip-body,
+    .x-mask-msg,
+    .x-legend-container,
+    .x-legend-item,
+    .x-datepicker,
+    .x-monthpicker,
+    .x-monthpicker-buttons,
+    .x-datepicker-footer,
+    .x-grid-group-hd,
+    .x-dd-drag-proxy
+  ) {
     background-color: var(--pt-panel) !important;
     color: var(--pt-text) !important;
     border-color: var(--pt-line) !important;
   }
-  :is(.x-panel-header, .x-window-header, .x-menu-header, .x-datepicker-header,
-      .x-datepicker-column-header, .x-grid-header-ct, .x-column-header,
-      .x-grid-cell-row-numberer, .x-grid-row-summary .x-grid-cell) {
+  :is(
+    .x-panel-header,
+    .x-window-header,
+    .x-menu-header,
+    .x-datepicker-header,
+    .x-datepicker-column-header,
+    .x-grid-header-ct,
+    .x-column-header,
+    .x-grid-cell-row-numberer,
+    .x-grid-row-summary .x-grid-cell
+  ) {
     background: var(--pt-raised) !important;
     color: var(--pt-muted) !important;
     border-color: var(--pt-line) !important;
   }
-  :is(.x-window, .x-menu, .x-tip, .x-boundlist, .x-mask-msg, .x-css-shadow,
-      .x-treelist-pve-nav, [id^=pveResourceTree-][id$="-body"]) {
+  :is(
+    .x-window,
+    .x-menu,
+    .x-tip,
+    .x-boundlist,
+    .x-mask-msg,
+    .x-css-shadow,
+    .x-treelist-pve-nav,
+    [id^='pveResourceTree-'][id$='-body']
+  ) {
     border-radius: var(--pt-radius) !important;
   }
   /* Docked panes share straight edges with toolbars and splitters.
@@ -61,36 +112,69 @@ body.x-body {
   :is(.x-title-text, .x-btn-inner, .x-tab-inner, .x-column-header-text) {
     font-weight: 500 !important;
   }
-  :is(.x-title, .x-title-text, .x-grid-group-title, .x-toolbar-text, .x-menu-item-text,
-      .x-menu-item-icon, .x-form-display-field, .x-form-item-label, .x-form-cb-label,
-      .x-fieldset-header-text, .x-datepicker-date, .x-monthpicker-item-inner, .x-mask-msg-text) {
+  :is(
+    .x-title,
+    .x-title-text,
+    .x-grid-group-title,
+    .x-toolbar-text,
+    .x-menu-item-text,
+    .x-menu-item-icon,
+    .x-form-display-field,
+    .x-form-item-label,
+    .x-form-cb-label,
+    .x-fieldset-header-text,
+    .x-datepicker-date,
+    .x-monthpicker-item-inner,
+    .x-mask-msg-text
+  ) {
     color: var(--pt-text) !important;
   }
-  :is(.x-fieldset, .x-toolbar-separator, .pmx-horizontal-separator, .x-grid-cell,
-      .pmx-md td, .x-column-header-trigger, .x-menu-item-separator, .x-menu-icon-separator) {
+  :is(
+    .x-fieldset,
+    .x-toolbar-separator,
+    .pmx-horizontal-separator,
+    .x-grid-cell,
+    .pmx-md td,
+    .x-column-header-trigger,
+    .x-menu-item-separator,
+    .x-menu-icon-separator
+  ) {
     border-color: var(--pt-line) !important;
   }
   :is(.x-menu-item-separator, .x-menu-icon-separator, .x-column-header-trigger) {
     background-color: transparent !important;
   }
   :is(.x-panel-body, .x-window-body) a[href]:not(.x-btn, .x-menu-item-link, .x-tab),
-  .info-blue { color: color-mix(in srgb, var(--pt-accent) 72%, var(--pt-text)) !important; }
+  .info-blue {
+    color: color-mix(in srgb, var(--pt-accent) 72%, var(--pt-text)) !important;
+  }
   :is(.pmx-md code, .pmx-md tbody tr:nth-of-type(2n), .x-tree-node-text > code) {
     background-color: var(--pt-bg) !important;
   }
 
   /* Ext uses inline fonts for technical fields such as Notes, Hosts and
      the QEMU monitor. Keep them distinct from ordinary form controls. */
-  :is(textarea.x-form-text, [style*="monospace" i], pre, code, kbd, samp,
-      .pmx-termlog, .pmx-apt-history-command-text, .pmx-apt-history-changelogs-versions),
-  :is([id^="proxmoxLogView-"], [id^="cephLogView-"], [id^="proxmoxJournalView-"])
-  .x-panel-body .x-component[id^="box-"] {
-    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+  :is(
+    textarea.x-form-text,
+    [style*='monospace' i],
+    pre,
+    code,
+    kbd,
+    samp,
+    .pmx-termlog,
+    .pmx-apt-history-command-text,
+    .pmx-apt-history-changelogs-versions
+  ),
+  :is([id^='proxmoxLogView-'], [id^='cephLogView-'], [id^='proxmoxJournalView-'])
+    .x-panel-body
+    .x-component[id^='box-'] {
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace !important;
     font-variant-ligatures: none;
   }
   /* Keep the measured line height for virtual scrolling. */
-  :is([id^="proxmoxLogView-"], [id^="cephLogView-"], [id^="proxmoxJournalView-"])
-  .x-panel-body .x-component[id^="box-"] {
+  :is([id^='proxmoxLogView-'], [id^='cephLogView-'], [id^='proxmoxJournalView-'])
+    .x-panel-body
+    .x-component[id^='box-'] {
     font-size: 12px !important;
   }
 
@@ -106,17 +190,40 @@ body.x-body {
     color: var(--pt-text) !important;
     border-radius: var(--pt-control) !important;
   }
-  :is(.x-tab-inner, .x-tab-icon-el, .x-treelist-item-icon, .x-treelist-item-text, .x-treelist-item-expander) {
+  :is(
+    .x-tab-inner,
+    .x-tab-icon-el,
+    .x-treelist-item-icon,
+    .x-treelist-item-text,
+    .x-treelist-item-expander
+  ) {
     color: var(--pt-muted) !important;
   }
-  :is(.x-grid-item-over, .x-treelist-row-over, .x-menu-item-active, .x-menu-item-focus,
-      .x-boundlist-item-over, .x-tab-over, .x-column-header-over, .x-column-header-open,
-      .x-datepicker-date:hover, .x-monthpicker-item-inner:hover, .pmx-md tbody tr:hover td) {
+  :is(
+    .x-grid-item-over,
+    .x-treelist-row-over,
+    .x-menu-item-active,
+    .x-menu-item-focus,
+    .x-boundlist-item-over,
+    .x-tab-over,
+    .x-column-header-over,
+    .x-column-header-open,
+    .x-datepicker-date:hover,
+    .x-monthpicker-item-inner:hover,
+    .pmx-md tbody tr:hover td
+  ) {
     background-color: var(--pt-hover) !important;
   }
-  :is(.x-grid-item-selected, .x-treelist-item-selected > .x-treelist-row, .x-tab-active,
-      .x-boundlist-selected, .x-datepicker-selected .x-datepicker-date, .x-monthpicker-selected,
-      .x-column-header-sort-ASC, .x-column-header-sort-DESC) {
+  :is(
+    .x-grid-item-selected,
+    .x-treelist-item-selected > .x-treelist-row,
+    .x-tab-active,
+    .x-boundlist-selected,
+    .x-datepicker-selected .x-datepicker-date,
+    .x-monthpicker-selected,
+    .x-column-header-sort-ASC,
+    .x-column-header-sort-DESC
+  ) {
     background-color: var(--pt-selected) !important;
     color: var(--pt-text) !important;
   }
@@ -124,7 +231,7 @@ body.x-body {
     box-shadow: inset 3px 0 var(--pt-accent);
   }
   :is(.x-tab-active, .x-treelist-item-selected > .x-treelist-row, .x-treelist-row-over)
-  :is(.x-tab-inner, .x-tab-icon-el, .x-treelist-item-icon, .x-treelist-item-text) {
+    :is(.x-tab-inner, .x-tab-icon-el, .x-treelist-item-icon, .x-treelist-item-text) {
     color: var(--pt-text) !important;
   }
 
@@ -134,9 +241,13 @@ body.x-body {
     border-color: var(--pt-line) !important;
     border-radius: var(--pt-control) !important;
     color: var(--pt-text) !important;
-    transition: background-color .12s, border-color .12s;
+    transition:
+      background-color 0.12s,
+      border-color 0.12s;
   }
-  .x-btn-over { background-color: var(--pt-hover) !important; }
+  .x-btn-over {
+    background-color: var(--pt-hover) !important;
+  }
   :is(.x-btn-pressed, .x-btn-menu-active) {
     background-color: var(--pt-selected) !important;
     border-color: var(--pt-accent) !important;
@@ -147,7 +258,9 @@ body.x-body {
     color: var(--pt-on-accent) !important;
   }
 
-  .x-btn :is(.x-btn-inner, .x-btn-icon-el) { color: inherit !important; }
+  .x-btn :is(.x-btn-inner, .x-btn-icon-el) {
+    color: inherit !important;
+  }
   :is(.x-form-trigger-wrap, .x-form-text, .x-form-trigger, .x-form-spinner, .x-form-text-wrap) {
     background-color: var(--pt-field) !important;
     color: var(--pt-text) !important;
@@ -161,12 +274,17 @@ body.x-body {
     border-radius: var(--pt-control) !important;
     overflow: hidden;
   }
-  .x-form-text::placeholder, .x-form-empty-field { color: var(--pt-muted) !important; }
+  .x-form-text::placeholder,
+  .x-form-empty-field {
+    color: var(--pt-muted) !important;
+  }
   :focus-visible:not(.x-form-text) {
     outline: 2px solid var(--pt-accent) !important;
     outline-offset: -2px;
   }
-  .x-form-trigger-wrap-invalid { border-color: var(--pt-danger) !important; }
+  .x-form-trigger-wrap-invalid {
+    border-color: var(--pt-danger) !important;
+  }
 
   /* Status, progress and overlays */
   :is(.x-progress, .usage-wrapper) {
@@ -175,38 +293,87 @@ body.x-body {
     border-color: transparent !important;
     overflow: hidden;
   }
-  .x-progress:not(.warning, .critical) .x-progress-bar, .usage { background: var(--pt-accent) !important; }
-  .x-progress-text { color: var(--pt-text) !important; }
-  .x-progress-bar .x-progress-text { color: var(--pt-on-accent) !important; }
-  .proxmox-invalid-row, .proxmox-invalid-row .x-grid-item {
+  .x-progress:not(.warning, .critical) .x-progress-bar,
+  .usage {
+    background: var(--pt-accent) !important;
+  }
+  .x-progress-text {
+    color: var(--pt-text) !important;
+  }
+  .x-progress-bar .x-progress-text {
+    color: var(--pt-on-accent) !important;
+  }
+  .proxmox-invalid-row,
+  .proxmox-invalid-row .x-grid-item {
     background-color: color-mix(in srgb, var(--pt-danger) 20%, var(--pt-panel)) !important;
   }
-  .pmx-hint, .proxmox-warning-row {
+  .pmx-hint,
+  .proxmox-warning-row {
     background-color: color-mix(in srgb, var(--pt-warn) 20%, var(--pt-panel)) !important;
   }
-  .critical, .pmx-termlog-red { color: var(--pt-danger) !important; }
-  .warning, .pmx-termlog-yellow { color: var(--pt-warn) !important; }
-  .x-mask:not(.x-mask-transparent) { background-color: rgb(0 0 0 / 42%) !important; }
-  .x-tool-disabled .x-mask { background: transparent !important; }
-  .x-css-shadow { box-shadow: 0 12px 34px -6px var(--pt-shadow) !important; }
+  .critical,
+  .pmx-termlog-red {
+    color: var(--pt-danger) !important;
+  }
+  .warning,
+  .pmx-termlog-yellow {
+    color: var(--pt-warn) !important;
+  }
+  .x-mask:not(.x-mask-transparent) {
+    background-color: rgb(0 0 0 / 42%) !important;
+  }
+  .x-tool-disabled .x-mask {
+    background: transparent !important;
+  }
+  .x-css-shadow {
+    box-shadow: 0 12px 34px -6px var(--pt-shadow) !important;
+  }
 
   /* Ext sprites and Proxmox icons */
-  img:is([id^=proxmoxlogo-], [id^=proxmoxLogoSvg-]) { filter: var(--pt-logo-filter) !important; }
-  :is(.x-tool-img, .x-tree-elbow-img, .x-form-checkbox, .x-form-radio, .pve-itype-icon-cpu, .pve-itype-icon-memory,
-      .x-tree-node-computer, .x-tree-node-harddisk, .x-tree-expander,
-      .x-menu-item-arrow, .x-treelist-item-expander, .x-form-arrow-trigger,
-      .x-grid-row-console, .x-box-scroller, .x-action-col-icon.fa-chevron-right) {
+  img:is([id^='proxmoxlogo-'], [id^='proxmoxLogoSvg-']) {
+    filter: var(--pt-logo-filter) !important;
+  }
+  :is(
+    .x-tool-img,
+    .x-tree-elbow-img,
+    .x-form-checkbox,
+    .x-form-radio,
+    .pve-itype-icon-cpu,
+    .pve-itype-icon-memory,
+    .x-tree-node-computer,
+    .x-tree-node-harddisk,
+    .x-tree-expander,
+    .x-menu-item-arrow,
+    .x-treelist-item-expander,
+    .x-form-arrow-trigger,
+    .x-grid-row-console,
+    .x-box-scroller,
+    .x-action-col-icon.fa-chevron-right
+  ) {
     filter: var(--pt-icon-filter) !important;
     background-color: transparent !important;
   }
-  :is(.fa-building, .fa-clock-o, .fa-file-o, .fa-database, .fa-file-text-o, .fa-shield, .fa-tags, .x-action-col-icon)::before {
+  :is(
+    .fa-building,
+    .fa-clock-o,
+    .fa-file-o,
+    .fa-database,
+    .fa-file-text-o,
+    .fa-shield,
+    .fa-tags,
+    .x-action-col-icon
+  )::before {
     color: inherit !important;
   }
-  .x-grid-checkcolumn::after { filter: var(--pt-icon-filter) !important; }
+  .x-grid-checkcolumn::after {
+    filter: var(--pt-icon-filter) !important;
+  }
   :is(.x-tree-icon-custom, .x-grid-icon-custom, .fa.black, .x-action-col-icon) {
     color: var(--pt-muted) !important;
   }
-  :is(.x-tree-icon-custom, .x-grid-icon-custom):is(.offline, .stopped) { opacity: .65; }
+  :is(.x-tree-icon-custom, .x-grid-icon-custom):is(.offline, .stopped) {
+    opacity: 0.65;
+  }
   :is(.lxc, .qemu)::after {
     background-color: var(--pt-panel) !important;
     text-shadow: none !important;
@@ -221,7 +388,11 @@ body.x-body {
   --pt-soft: color-mix(in srgb, var(--pt-accent) 12%, var(--pt-panel));
   --pt-depth: 0 2px 4px rgb(0 0 0 / 3%), 0 0 0 1px var(--pt-hairline);
   font-size: 13px !important;
-  &, .x-form-text, .x-form-item-label, .x-grid-item, .x-menu-item-text {
+  &,
+  .x-form-text,
+  .x-form-item-label,
+  .x-grid-item,
+  .x-menu-item-text {
     font-weight: 440 !important;
   }
   -webkit-font-smoothing: antialiased;
@@ -230,18 +401,21 @@ body.x-body {
   .x-border-item:has(#versioninfo) {
     background: var(--pt-bg) !important;
   }
-  .x-plain:is([id^="proxmoxLogoSvg-"],[id^="proxmoxlogo-"]):has(img) {
+  .x-plain:is([id^='proxmoxLogoSvg-'], [id^='proxmoxlogo-']):has(img) {
     display: flex;
     align-items: center;
     padding-left: 6px;
     text-decoration: none !important;
     color: var(--pt-text) !important;
   }
-  .x-plain:is([id^="proxmoxLogoSvg-"],[id^="proxmoxlogo-"]) img { opacity: 0; position: absolute; }
-  .x-plain:is([id^="proxmoxLogoSvg-"],[id^="proxmoxlogo-"]):has(img)::after {
-    content: "Proxmox VE";
+  .x-plain:is([id^='proxmoxLogoSvg-'], [id^='proxmoxlogo-']) img {
+    opacity: 0;
+    position: absolute;
+  }
+  .x-plain:is([id^='proxmoxLogoSvg-'], [id^='proxmoxlogo-']):has(img)::after {
+    content: 'Proxmox VE';
     font: 680 19px/1 var(--pt-font);
-    letter-spacing: -.8px;
+    letter-spacing: -0.8px;
   }
   #versioninfo {
     color: var(--pt-muted);
@@ -249,10 +423,10 @@ body.x-body {
     font-weight: 450;
     translate: -70px 0;
   }
-  [id^="pveGlobalSearchField-"] .x-form-trigger-wrap {
+  [id^='pveGlobalSearchField-'] .x-form-trigger-wrap {
     background: var(--pt-panel) !important;
   }
-  [id^="pveGlobalSearchField-"] input {
+  [id^='pveGlobalSearchField-'] input {
     background: var(--pt-panel) !important;
     padding-left: 31px !important;
   }
@@ -261,8 +435,12 @@ body.x-body {
   .x-btn:not(.x-btn-plain-toolbar-small, .x-segmented-button-item) {
     padding: 6px 8px !important;
   }
-  .x-btn-inner { font-size: 12px !important; font-weight: 550 !important; }
-  .x-btn-default-small:has(.fa-cube, .fa-question-circle), .x-segmented-button-item:not(.x-btn-pressed) {
+  .x-btn-inner {
+    font-size: 12px !important;
+    font-weight: 550 !important;
+  }
+  .x-btn-default-small:has(.fa-cube, .fa-question-circle),
+  .x-segmented-button-item:not(.x-btn-pressed) {
     background: var(--pt-raised) !important;
     border-color: var(--pt-line) !important;
     color: var(--pt-text) !important;
@@ -270,8 +448,12 @@ body.x-body {
   .x-segmented-button-horizontal .x-segmented-button-item {
     padding-block: 6px !important;
     border-radius: 0 !important;
-    &:first-child { border-radius: var(--pt-control) 0 0 var(--pt-control) !important; }
-    &:last-child { border-radius: 0 var(--pt-control) var(--pt-control) 0 !important; }
+    &:first-child {
+      border-radius: var(--pt-control) 0 0 var(--pt-control) !important;
+    }
+    &:last-child {
+      border-radius: 0 var(--pt-control) var(--pt-control) 0 !important;
+    }
   }
   .x-segmented-button-item.x-btn-pressed {
     background: var(--pt-selected) !important;
@@ -282,36 +464,71 @@ body.x-body {
     border-color: color-mix(in srgb, var(--pt-accent) 50%, var(--pt-line)) !important;
     box-shadow: 0 1px 4px var(--pt-hairline);
   }
-  .x-btn.x-btn-disabled, .x-tab.x-tab-disabled { opacity: .58 !important; }
-  .x-btn.x-btn-disabled .x-btn-inner, .x-tab.x-tab-disabled :is(.x-tab-inner, .x-tab-button) {
+  .x-btn.x-btn-disabled,
+  .x-tab.x-tab-disabled {
+    opacity: 0.58 !important;
+  }
+  .x-btn.x-btn-disabled .x-btn-inner,
+  .x-tab.x-tab-disabled :is(.x-tab-inner, .x-tab-button) {
     opacity: 1 !important;
   }
-  .x-form-type-text .x-form-item-label-inner { line-height: 28px; }
-  .x-toolbar-default { padding: 8px 10px !important; }
+  .x-form-type-text .x-form-item-label-inner {
+    line-height: 28px;
+  }
+  .x-toolbar-default {
+    padding: 8px 10px !important;
+  }
   /* Ext fits the inner wrapper exactly to the buttons. Let their borders
      and hover shadows paint into the toolbar padding at fractional zoom.
      Keep the outer clip and leave scrolling toolbars alone. */
   .x-toolbar-default.x-docked:not(:has(.x-box-scroller)) > .x-box-inner {
     overflow: visible !important;
   }
-  #content > .x-panel > .x-panel-bodyWrap > .x-toolbar-docked-top { padding-block: 3px !important; }
-  .x-toolbar .x-panel-header-text { font-weight: 620; font-size: 15px; letter-spacing: -.25px; }
-  .x-tab-bar { background: var(--pt-panel) !important; }
-  .x-tab { padding: 5px 10px !important; }
-  .x-tab-active { background: var(--pt-soft) !important; }
+  #content > .x-panel > .x-panel-bodyWrap > .x-toolbar-docked-top {
+    padding-block: 3px !important;
+  }
+  .x-toolbar .x-panel-header-text {
+    font-weight: 620;
+    font-size: 15px;
+    letter-spacing: -0.25px;
+  }
+  .x-tab-bar {
+    background: var(--pt-panel) !important;
+  }
+  .x-tab {
+    padding: 5px 10px !important;
+  }
+  .x-tab-active {
+    background: var(--pt-soft) !important;
+  }
 
   /* Resource tree and section navigation */
-  #content, .x-border-item[id^="pveStatusPanel-"], .x-tree-panel[id^="pveResourceTree-"] {
+  #content,
+  .x-border-item[id^='pveStatusPanel-'],
+  .x-tree-panel[id^='pveResourceTree-'] {
     border-radius: var(--pt-radius);
     overflow: hidden;
     box-shadow: var(--pt-depth);
   }
-  .x-tree-panel[id^="pveResourceTree-"] {
-    .x-grid-cell-inner { padding-block: 8px !important; padding-left: 8px !important; }
-    .x-tree-node-text { font-size: 13px; font-weight: 500; padding-inline-start: 6px; }
-    .x-tree-icon-custom { margin-inline: 3px 8px; }
-    .usage-wrapper { margin-inline: -7px 3px; }
-    .x-tree-view { padding-block: 6px; }
+  .x-tree-panel[id^='pveResourceTree-'] {
+    .x-grid-cell-inner {
+      padding-block: 8px !important;
+      padding-left: 8px !important;
+    }
+    .x-tree-node-text {
+      font-size: 13px;
+      font-weight: 500;
+      padding-inline-start: 6px;
+    }
+    .x-tree-icon-custom {
+      margin-inline: 3px 8px;
+    }
+    .usage-wrapper {
+      margin-inline: -7px 3px;
+    }
+    .x-tree-view {
+      padding-block: 6px;
+    }
     .x-grid-item-selected {
       background: var(--pt-soft) !important;
       color: var(--pt-key) !important;
@@ -321,40 +538,59 @@ body.x-body {
     padding: 2px 6px 12px;
     border-radius: 0 !important;
     border-color: var(--pt-hairline) !important;
-    .x-treelist-row { padding-block: 4px; padding-left: 4px; }
+    .x-treelist-row {
+      padding-block: 4px;
+      padding-left: 4px;
+    }
     /* Ext sizes the whole menu to the widest label. Keep glyph metrics
        unchanged across hover, selection and keyboard navigation. */
-    .x-treelist-item-text { font-size: 13px; font-weight: 500; }
-    .x-treelist-item-icon { font-size: 14px; line-height: 26px; }
+    .x-treelist-item-text {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .x-treelist-item-icon {
+      font-size: 14px;
+      line-height: 26px;
+    }
     .x-treelist-item-selected > .x-treelist-row {
       background: var(--pt-soft) !important;
       box-shadow: none;
     }
-    .x-treelist-item-selected > .x-treelist-row :is(.x-treelist-item-text,.x-treelist-item-icon) {
+    .x-treelist-item-selected > .x-treelist-row :is(.x-treelist-item-text, .x-treelist-item-icon) {
       color: var(--pt-key) !important;
     }
   }
-  :is(#content, [id^="pveStatusPanel-"]) .x-grid:not(.x-tree-panel) {
-    .x-grid-cell-inner { padding-block: 8px; }
+  :is(#content, [id^='pveStatusPanel-']) .x-grid:not(.x-tree-panel) {
+    .x-grid-cell-inner {
+      padding-block: 8px;
+    }
     .x-grid-item {
       border-color: var(--pt-hairline) !important;
       font-variant-numeric: tabular-nums;
     }
-    .x-column-header-inner { padding-block: 9px; }
-    .x-column-header { border-color: transparent !important; }
-    .x-column-header-text { font-size: 12px; font-weight: 560 !important; }
+    .x-column-header-inner {
+      padding-block: 9px;
+    }
+    .x-column-header {
+      border-color: transparent !important;
+    }
+    .x-column-header-text {
+      font-size: 12px;
+      font-weight: 560 !important;
+    }
   }
 
   /* Summary tiles and chart cards */
-  .x-panel-body[id^="pveDcSummary-"],
+  .x-panel-body[id^='pveDcSummary-'],
   .x-panel-body:has(> .x-autocontainer-outerCt .x-column-layout-ct .x-column) {
     background: var(--pt-bg) !important;
   }
   .x-column-layout-ct .x-panel.x-column,
-  .x-column-layout-ct .x-container.x-column:has([id^="pveGuestStatusView-"]) {
+  .x-column-layout-ct .x-container.x-column:has([id^='pveGuestStatusView-']) {
     padding: 7px !important;
   }
-  .x-column-layout-ct :is(.x-panel.x-column, .x-panel[id^="pveGuestStatusView-"], .x-panel[id^="pmxNotesView-"]) {
+  .x-column-layout-ct
+    :is(.x-panel.x-column, .x-panel[id^='pveGuestStatusView-'], .x-panel[id^='pmxNotesView-']) {
     & > .x-panel-header {
       border-radius: var(--pt-radius) var(--pt-radius) 0 0 !important;
     }
@@ -363,15 +599,29 @@ body.x-body {
       border-color: var(--pt-hairline) !important;
       padding-inline: 16px !important;
     }
-    .x-title-text { font-size: 15px; font-weight: 620 !important; letter-spacing: -.3px; }
+    .x-title-text {
+      font-size: 15px;
+      font-weight: 620 !important;
+      letter-spacing: -0.3px;
+    }
     & > .x-panel-bodyWrap > .x-panel-body {
       border-color: var(--pt-hairline) !important;
       border-radius: 0 0 var(--pt-radius) var(--pt-radius) !important;
     }
-    .left-aligned { color: var(--pt-muted); }
-    .right-aligned { font-weight: 520; font-variant-numeric: tabular-nums; }
-    .x-progress-bar { border-radius: var(--pt-control); }
-    .x-table-layout tr:has(.pmx-itype-icon-memory) .x-progress:not(.warning, .critical) .x-progress-bar {
+    .left-aligned {
+      color: var(--pt-muted);
+    }
+    .right-aligned {
+      font-weight: 520;
+      font-variant-numeric: tabular-nums;
+    }
+    .x-progress-bar {
+      border-radius: var(--pt-control);
+    }
+    .x-table-layout
+      tr:has(.pmx-itype-icon-memory)
+      .x-progress:not(.warning, .critical)
+      .x-progress-bar {
       background: var(--pt-memory) !important;
     }
     .x-table-layout tr:has(.fa-hdd-o) .x-progress:not(.warning, .critical) .x-progress-bar {
@@ -380,11 +630,16 @@ body.x-body {
   }
   /* The guest panel is an Ext vertical box. Use its measured padding so
      the progress bars and the notes panel follow rows that wrap. */
-  .x-panel-body[id^="pveGuestSummary-"] :is([id^="pveGuestStatusView-"], [id^="pmxNotesView-"]).x-panel {
+  .x-panel-body[id^='pveGuestSummary-']
+    :is([id^='pveGuestStatusView-'], [id^='pmxNotesView-']).x-panel {
     /* Ext caches title height during a splitter drag. Reserve two lines
        for guest names and uptime, and keep the adjacent headers aligned. */
-    & > .x-panel-header { padding-block: 6px !important; }
-    & > .x-panel-header .x-tool-tool-el { color: var(--pt-key) !important; }
+    & > .x-panel-header {
+      padding-block: 6px !important;
+    }
+    & > .x-panel-header .x-tool-tool-el {
+      color: var(--pt-key) !important;
+    }
     & > .x-panel-header .x-title-text {
       display: flex;
       align-items: center;
@@ -410,17 +665,23 @@ body.x-body {
       }
     }
   }
-  .x-panel-body[id^="pveGuestSummary-"] .x-panel-body[id^="pmxNotesView-"] {
+  .x-panel-body[id^='pveGuestSummary-'] .x-panel-body[id^='pmxNotesView-'] {
     padding-inline: 16px !important;
   }
-  .x-panel[id^="pveGuestStatusView-"] {
-    [id^="pmxInfoWidget-"].x-container, [id^="pveIPView"].x-container {
+  .x-panel[id^='pveGuestStatusView-'] {
+    [id^='pmxInfoWidget-'].x-container,
+    [id^='pveIPView'].x-container {
       padding: 2px 16px !important;
     }
-    [id^="pmxInfoWidget-"].x-container:has(.pmx-itype-icon-processor, .pmx-itype-icon-memory, .fa-refresh, .fa-hdd-o) {
+    [id^='pmxInfoWidget-'].x-container:has(
+        .pmx-itype-icon-processor,
+        .pmx-itype-icon-memory,
+        .fa-refresh,
+        .fa-hdd-o
+      ) {
       padding-block: 6px !important;
     }
-    [id^="pmxInfoWidget-"] .x-component:has(> .left-aligned) {
+    [id^='pmxInfoWidget-'] .x-component:has(> .left-aligned) {
       display: flex;
       align-items: center;
       row-gap: 4px;
@@ -428,52 +689,80 @@ body.x-body {
       font-size: 0; /* Proxmox separates the two elements with a nonbreaking space. */
       line-height: 18px;
       padding-bottom: 2px;
-      .left-aligned { font-size: 13px; margin-right: 12px; }
+      .left-aligned {
+        font-size: 13px;
+        margin-right: 12px;
+      }
       .right-aligned {
         margin-left: auto;
         text-align: right;
         font-size: 12px;
-        letter-spacing: -.12px;
+        letter-spacing: -0.12px;
         overflow-wrap: anywhere;
       }
     }
-    [id^="pveIPView"] {
-      .x-component:has(> .fa-exchange) { color: var(--pt-muted); }
-      label { padding-bottom: 8px; line-height: 20px; font-variant-numeric: tabular-nums; }
+    [id^='pveIPView'] {
+      .x-component:has(> .fa-exchange) {
+        color: var(--pt-muted);
+      }
+      label {
+        padding-bottom: 8px;
+        line-height: 20px;
+        font-variant-numeric: tabular-nums;
+      }
     }
-    .fa { width: 17px; text-align: center; margin-right: 4px; }
-    [id^="pmxInfoWidget-"]:has(.pmx-itype-icon-processor) { --metric: var(--pt-accent); }
-    [id^="pmxInfoWidget-"]:has(.pmx-itype-icon-memory) { --metric: var(--pt-memory); }
-    [id^="pmxInfoWidget-"]:has(.fa-hdd-o) { --metric: var(--pt-disk); }
-    .left-aligned .fa { color: var(--metric, var(--pt-muted)); }
+    .fa {
+      width: 17px;
+      text-align: center;
+      margin-right: 4px;
+    }
+    [id^='pmxInfoWidget-']:has(.pmx-itype-icon-processor) {
+      --metric: var(--pt-accent);
+    }
+    [id^='pmxInfoWidget-']:has(.pmx-itype-icon-memory) {
+      --metric: var(--pt-memory);
+    }
+    [id^='pmxInfoWidget-']:has(.fa-hdd-o) {
+      --metric: var(--pt-disk);
+    }
+    .left-aligned .fa {
+      color: var(--metric, var(--pt-muted));
+    }
     .x-progress:not(.warning, .critical) .x-progress-bar {
       background: var(--metric, var(--pt-accent)) !important;
     }
   }
   /* Ext draws hover markers on the overlay, separately from the series.
      Rotate both with the legend, leaving labels and the grid untouched. */
-  .x-draw-container[id^="proxmoxRRDChart-"] {
-    .x-surface[id$="-main"] { opacity: .55; }
-    .x-legend-item { border-color: transparent !important; }
-    .x-surface:is([id$="-series"], [id$="-overlay"]), .x-legend-item-marker {
+  .x-draw-container[id^='proxmoxRRDChart-'] {
+    .x-surface[id$='-main'] {
+      opacity: 0.55;
+    }
+    .x-legend-item {
+      border-color: transparent !important;
+    }
+    .x-surface:is([id$='-series'], [id$='-overlay']),
+    .x-legend-item-marker {
       filter: hue-rotate(var(--pt-chart-rotation));
     }
   }
   /* The guest counters are ordinary table cells in the datacenter view. */
-  [id^="pveDcGuests-"].x-panel .x-table-layout {
+  [id^='pveDcGuests-'].x-panel .x-table-layout {
     border-spacing: 10px 14px;
-    & > tbody > tr:first-child > td[colspan="1"] {
+    & > tbody > tr:first-child > td[colspan='1'] {
       padding-block: 12px;
       background: color-mix(in srgb, var(--pt-accent) 5%, var(--pt-panel));
       border-radius: var(--pt-radius);
     }
   }
-  [id^="pveDcHealth-"].x-panel .x-box-target > .x-component + .x-component {
+  [id^='pveDcHealth-'].x-panel .x-box-target > .x-component + .x-component {
     box-shadow: inset 1px 0 var(--pt-hairline);
   }
 
   /* Dialogs */
-  & > .x-mask { backdrop-filter: blur(5px); }
+  & > .x-mask {
+    backdrop-filter: blur(5px);
+  }
   .x-window {
     box-shadow: 0 4px 12px -4px var(--pt-shadow);
     .x-window-header {
@@ -481,24 +770,55 @@ body.x-body {
       padding: 15px !important;
       border-color: transparent !important;
     }
-    .x-title-text { font-weight: 630 !important; letter-spacing: -.35px; }
-    .x-window-body { border-color: transparent !important; }
+    .x-title-text {
+      font-weight: 630 !important;
+      letter-spacing: -0.35px;
+    }
+    .x-window-body {
+      border-color: transparent !important;
+    }
   }
-  &:has(.x-window:not(.x-hidden-offsets):not(.x-hide-display) input[name="saveusername"]) > .x-mask {
+  &:has(.x-window:not(.x-hidden-offsets):not(.x-hide-display) input[name='saveusername'])
+    > .x-mask {
     background:
-      radial-gradient(ellipse at 30% 8%, color-mix(in srgb, var(--pt-accent) 18%, transparent), transparent 55%),
-      radial-gradient(ellipse at 75% 88%, color-mix(in srgb, var(--pt-accent) 11%, transparent), transparent 45%),
+      radial-gradient(
+        ellipse at 30% 8%,
+        color-mix(in srgb, var(--pt-accent) 18%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 75% 88%,
+        color-mix(in srgb, var(--pt-accent) 11%, transparent),
+        transparent 45%
+      ),
       var(--pt-bg) !important;
   }
-  .x-window:has(input[name="saveusername"]) {
+  .x-window:has(input[name='saveusername']) {
     outline: 1px solid var(--pt-line);
-    .x-form-item-label { padding-top: 0; vertical-align: middle; }
-    .x-form-item-label-inner { line-height: 20px; }
-    .x-panel-body { border-color: transparent !important; }
-    .x-window-header { padding: 24px 24px 16px !important; }
-    .x-title-text { font-size: 19px; line-height: 25px; color: var(--pt-text) !important; }
-    .x-window-body { padding: 0 18px !important; }
-    .x-form-item .x-form-text:not(textarea) { padding: 8px 10px !important; }
+    .x-form-item-label {
+      padding-top: 0;
+      vertical-align: middle;
+    }
+    .x-form-item-label-inner {
+      line-height: 20px;
+    }
+    .x-panel-body {
+      border-color: transparent !important;
+    }
+    .x-window-header {
+      padding: 24px 24px 16px !important;
+    }
+    .x-title-text {
+      font-size: 19px;
+      line-height: 25px;
+      color: var(--pt-text) !important;
+    }
+    .x-window-body {
+      padding: 0 18px !important;
+    }
+    .x-form-item .x-form-text:not(textarea) {
+      padding: 8px 10px !important;
+    }
     .x-toolbar-footer {
       padding: 18px 2px 22px !important;
       /* Ext reserves 250px for the label. Fit the actual translated text
@@ -511,13 +831,21 @@ body.x-body {
         left: 4px !important;
         height: 34px;
       }
-      .x-form-item-label, .x-form-item-label-inner {
+      .x-form-item-label,
+      .x-form-item-label-inner {
         width: auto !important;
         padding: 0 !important;
         cursor: pointer;
       }
-      .x-form-item-label { display: flex; align-items: center; }
-      .x-form-cb-wrap { order: -1; display: flex; align-items: center; }
+      .x-form-item-label {
+        display: flex;
+        align-items: center;
+      }
+      .x-form-cb-wrap {
+        order: -1;
+        display: flex;
+        align-items: center;
+      }
       .x-form-checkbox {
         position: relative;
         top: auto;
@@ -535,7 +863,7 @@ body.x-body {
         background: var(--pt-accent) !important;
         box-shadow: none;
         &::before {
-          content: "";
+          content: '';
           display: block;
           height: 100%;
           background: var(--pt-on-accent);
@@ -546,26 +874,41 @@ body.x-body {
         outline: 2px solid var(--pt-accent);
         outline-offset: 2px;
       }
-      .x-btn { left: auto !important; right: 4px; padding: 8px 18px !important; }
+      .x-btn {
+        left: auto !important;
+        right: 4px;
+        padding: 8px 18px !important;
+      }
     }
   }
 }
 
 /* Only reflow a full-size node status table with the expected PVE 9 metrics.
    Keep the live widget elements, their progress values and status classes. */
-body.x-body [id^="pveNodeStatus-"].x-panel-body {
+body.x-body [id^='pveNodeStatus-'].x-panel-body {
   container-type: inline-size;
 }
 @container (min-width: 660px) {
-  body.x-body [id^="pveNodeStatus-"].x-panel-body .x-table-layout > tbody:has(> tr:first-child .pmx-itype-icon-processor):has(> tr:nth-child(4) .pmx-itype-icon-memory):has(> tr:nth-child(5) .fa-hdd-o) {
+  body.x-body
+    [id^='pveNodeStatus-'].x-panel-body
+    .x-table-layout
+    > tbody:has(> tr:first-child .pmx-itype-icon-processor):has(
+      > tr:nth-child(4) .pmx-itype-icon-memory
+    ):has(> tr:nth-child(5) .fa-hdd-o) {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 10px;
     padding: 0 10px;
 
-    & > tr { display: contents; }
-    & > tr > td { grid-column: 1 / -1; min-width: 0; order: 3; }
-    & > tr:nth-child(-n+5) > td:not([colspan="2"]) {
+    & > tr {
+      display: contents;
+    }
+    & > tr > td {
+      grid-column: 1 / -1;
+      min-width: 0;
+      order: 3;
+    }
+    & > tr:nth-child(-n + 5) > td:not([colspan='2']) {
       grid-column: span 3;
       order: 2;
       height: 49px;
@@ -573,13 +916,19 @@ body.x-body [id^="pveNodeStatus-"].x-panel-body {
       padding-inline: 6px;
     }
     /* Swap includes a percentage, used capacity and total capacity. */
-    & > tr:nth-child(4) > td:nth-child(2):not([colspan="2"]) { grid-column: span 2; }
-    & > tr:nth-child(5) > td:nth-child(2):has(.fa-refresh) { grid-column: span 4; }
-    & > tr:nth-child(-n+6) > td[colspan="2"]:not(:has([id^="pmxInfoWidget-"])) {
+    & > tr:nth-child(4) > td:nth-child(2):not([colspan='2']) {
+      grid-column: span 2;
+    }
+    & > tr:nth-child(5) > td:nth-child(2):has(.fa-refresh) {
+      grid-column: span 4;
+    }
+    & > tr:nth-child(-n + 6) > td[colspan='2']:not(:has([id^='pmxInfoWidget-'])) {
       height: 5px;
       overflow: hidden;
     }
-    & > tr:nth-child(-n+5) > td:first-child:has(.pmx-itype-icon-processor, .pmx-itype-icon-memory, .fa-hdd-o) {
+    &
+      > tr:nth-child(-n + 5)
+      > td:first-child:has(.pmx-itype-icon-processor, .pmx-itype-icon-memory, .fa-hdd-o) {
       grid-column: span 4;
       order: 1;
       height: 86px;
@@ -588,26 +937,66 @@ body.x-body [id^="pveNodeStatus-"].x-panel-body {
       background: color-mix(in srgb, var(--metric) 6%, var(--pt-panel));
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metric) 14%, transparent);
       --metric: var(--pt-accent);
-      &:has(.pmx-itype-icon-memory) { --metric: var(--pt-memory); }
-      &:has(.fa-hdd-o) { --metric: var(--pt-disk); }
-      .left-aligned .fa { color: var(--metric) !important; }
+      &:has(.pmx-itype-icon-memory) {
+        --metric: var(--pt-memory);
+      }
+      &:has(.fa-hdd-o) {
+        --metric: var(--pt-disk);
+      }
+      .left-aligned .fa {
+        color: var(--metric) !important;
+      }
       border-radius: var(--pt-radius);
-      .right-aligned { font-size: clamp(12px, 1.65cqw, 17px); font-weight: 620; letter-spacing: -.25px; }
-      .x-progress { top: 55px !important; }
+      .right-aligned {
+        font-size: clamp(12px, 1.65cqw, 17px);
+        font-weight: 620;
+        letter-spacing: -0.25px;
+      }
+      .x-progress {
+        top: 55px !important;
+      }
     }
-    & > tr > td > :is([id^="pmxInfoWidget-"],[id^="pmxNodeInfoRepoStatus-"]) {
+    & > tr > td > :is([id^='pmxInfoWidget-'], [id^='pmxNodeInfoRepoStatus-']) {
       padding-inline: 0 !important;
-      .x-box-inner, .x-box-target, .x-box-target > .x-box-item { width: 100% !important; }
+      .x-box-inner,
+      .x-box-target,
+      .x-box-target > .x-box-item {
+        width: 100% !important;
+      }
     }
-    & > tr:nth-child(-n+5) [id^="pmxInfoWidget-"] {
-      &.x-box-layout-ct, .x-box-inner { height: 44px !important; overflow: visible !important; }
-      .x-box-target > .x-panel { background: none !important; }
-      .left-aligned { line-height: 17px; }
-      .x-box-target > .x-panel .x-panel-body { background: transparent !important; }
-      .x-box-target > .x-component br { display: none; }
-      .x-box-target > .x-component { height: auto !important; overflow: visible; }
-      .left-aligned, .right-aligned { display: block; float: none; white-space: nowrap; }
-      .left-aligned { font-size: 12px; font-weight: 470; margin-bottom: 4px; }
+    & > tr:nth-child(-n + 5) [id^='pmxInfoWidget-'] {
+      &.x-box-layout-ct,
+      .x-box-inner {
+        height: 44px !important;
+        overflow: visible !important;
+      }
+      .x-box-target > .x-panel {
+        background: none !important;
+      }
+      .left-aligned {
+        line-height: 17px;
+      }
+      .x-box-target > .x-panel .x-panel-body {
+        background: transparent !important;
+      }
+      .x-box-target > .x-component br {
+        display: none;
+      }
+      .x-box-target > .x-component {
+        height: auto !important;
+        overflow: visible;
+      }
+      .left-aligned,
+      .right-aligned {
+        display: block;
+        float: none;
+        white-space: nowrap;
+      }
+      .left-aligned {
+        font-size: 12px;
+        font-weight: 470;
+        margin-bottom: 4px;
+      }
       .right-aligned {
         position: absolute;
         left: 0;
@@ -618,7 +1007,9 @@ body.x-body [id^="pveNodeStatus-"].x-panel-body {
         overflow-x: auto;
         scrollbar-width: none;
       }
-      .x-progress { top: 45px !important; }
+      .x-progress {
+        top: 45px !important;
+      }
     }
   }
 }
@@ -626,45 +1017,127 @@ body.x-body [id^="pveNodeStatus-"].x-panel-body {
 /* Common commands use the same line icons as the preview. Keep the original
    symbols for resource states, alerts and specialized Proxmox controls. */
 body.x-body {
-  :is(.x-treelist-item-icon, .x-btn-icon-el, .x-menu-item-icon, .left-aligned .fa, [id^="pveIPView"] .fa) {
-    &.fa-search { --glyph: pt-icon(search); }
-    &.fa-book { --glyph: pt-icon(book-open); }
-    &.fa-desktop { --glyph: pt-icon(monitor); }
-    &.fa-cube { --glyph: pt-icon(box); }
-    &.fa-user { --glyph: pt-icon(user); }
-    &.fa-users { --glyph: pt-icon(users); }
-    &.fa-undo { --glyph: pt-icon(undo-2); }
-    &.fa-terminal { --glyph: pt-icon(square-terminal); }
-    &.fa-power-off { --glyph: pt-icon(power); }
-    &.fa-question-circle { --glyph: pt-icon(circle-help); }
-    &:is(.fa-gear,.fa-gears,.fa-cog,.fa-cogs) { --glyph: pt-icon(settings); }
-    &.fa-sticky-note-o { --glyph: pt-icon(sticky-note); }
-    &.fa-exchange { --glyph: pt-icon(arrow-left-right); }
-    &.fa-clock-o { --glyph: pt-icon(clock); }
-    &.fa-globe { --glyph: pt-icon(globe); }
-    &.fa-shield { --glyph: pt-icon(shield); }
-    &.fa-refresh { --glyph: pt-icon(refresh-cw); }
-    &.fa-history { --glyph: pt-icon(history); }
-    &:is(.fa-file-text-o,.fa-file-o) { --glyph: pt-icon(file-text); }
-    &:is(.fa-list,.fa-tasks,.fa-list-alt) { --glyph: pt-icon(list); }
-    &.fa-list-ol { --glyph: pt-icon(list-ordered); }
-    &.fa-external-link { --glyph: pt-icon(square-arrow-out-up-right); }
-    &.fa-info { --glyph: pt-icon(info); }
-    &.fa-heartbeat { --glyph: pt-icon(heart-pulse); }
-    &.fa-building { --glyph: pt-icon(server); }
-    &.fa-lock { --glyph: pt-icon(lock-keyhole); }
-    &.fa-unlock { --glyph: pt-icon(lock-keyhole-open); }
-    &.fa-retweet { --glyph: pt-icon(repeat-2); }
-    &.fa-floppy-o { --glyph: pt-icon(save); }
-    &.fa-hdd-o { --glyph: pt-icon(hard-drive); }
-    &.fa-folder { --glyph: pt-icon(folder); }
-    &.fa-database { --glyph: pt-icon(database); }
-    &.fa-key { --glyph: pt-icon(key-round); }
-    &.fa-sitemap { --glyph: pt-icon(network); }
-    &.fa-cubes { --glyph: pt-icon(boxes); }
-    &.fa-plug { --glyph: pt-icon(plug); }
-    &.pmx-itype-icon-processor { --glyph: pt-icon(cpu); }
-    &.pmx-itype-icon-memory { --glyph: pt-icon(memory-stick); }
+  :is(
+    .x-treelist-item-icon,
+    .x-btn-icon-el,
+    .x-menu-item-icon,
+    .left-aligned .fa,
+    [id^='pveIPView'] .fa
+  ) {
+    &.fa-search {
+      --glyph: pt-icon(search);
+    }
+    &.fa-book {
+      --glyph: pt-icon(book-open);
+    }
+    &.fa-desktop {
+      --glyph: pt-icon(monitor);
+    }
+    &.fa-cube {
+      --glyph: pt-icon(box);
+    }
+    &.fa-user {
+      --glyph: pt-icon(user);
+    }
+    &.fa-users {
+      --glyph: pt-icon(users);
+    }
+    &.fa-undo {
+      --glyph: pt-icon(undo-2);
+    }
+    &.fa-terminal {
+      --glyph: pt-icon(square-terminal);
+    }
+    &.fa-power-off {
+      --glyph: pt-icon(power);
+    }
+    &.fa-question-circle {
+      --glyph: pt-icon(circle-help);
+    }
+    &:is(.fa-gear, .fa-gears, .fa-cog, .fa-cogs) {
+      --glyph: pt-icon(settings);
+    }
+    &.fa-sticky-note-o {
+      --glyph: pt-icon(sticky-note);
+    }
+    &.fa-exchange {
+      --glyph: pt-icon(arrow-left-right);
+    }
+    &.fa-clock-o {
+      --glyph: pt-icon(clock);
+    }
+    &.fa-globe {
+      --glyph: pt-icon(globe);
+    }
+    &.fa-shield {
+      --glyph: pt-icon(shield);
+    }
+    &.fa-refresh {
+      --glyph: pt-icon(refresh-cw);
+    }
+    &.fa-history {
+      --glyph: pt-icon(history);
+    }
+    &:is(.fa-file-text-o, .fa-file-o) {
+      --glyph: pt-icon(file-text);
+    }
+    &:is(.fa-list, .fa-tasks, .fa-list-alt) {
+      --glyph: pt-icon(list);
+    }
+    &.fa-list-ol {
+      --glyph: pt-icon(list-ordered);
+    }
+    &.fa-external-link {
+      --glyph: pt-icon(square-arrow-out-up-right);
+    }
+    &.fa-info {
+      --glyph: pt-icon(info);
+    }
+    &.fa-heartbeat {
+      --glyph: pt-icon(heart-pulse);
+    }
+    &.fa-building {
+      --glyph: pt-icon(server);
+    }
+    &.fa-lock {
+      --glyph: pt-icon(lock-keyhole);
+    }
+    &.fa-unlock {
+      --glyph: pt-icon(lock-keyhole-open);
+    }
+    &.fa-retweet {
+      --glyph: pt-icon(repeat-2);
+    }
+    &.fa-floppy-o {
+      --glyph: pt-icon(save);
+    }
+    &.fa-hdd-o {
+      --glyph: pt-icon(hard-drive);
+    }
+    &.fa-folder {
+      --glyph: pt-icon(folder);
+    }
+    &.fa-database {
+      --glyph: pt-icon(database);
+    }
+    &.fa-key {
+      --glyph: pt-icon(key-round);
+    }
+    &.fa-sitemap {
+      --glyph: pt-icon(network);
+    }
+    &.fa-cubes {
+      --glyph: pt-icon(boxes);
+    }
+    &.fa-plug {
+      --glyph: pt-icon(plug);
+    }
+    &.pmx-itype-icon-processor {
+      --glyph: pt-icon(cpu);
+    }
+    &.pmx-itype-icon-memory {
+      --glyph: pt-icon(memory-stick);
+    }
     &:is(.pmx-itype-icon-processor, .pmx-itype-icon-memory) {
       padding: 0 !important;
       width: 17px;
@@ -672,13 +1145,53 @@ body.x-body {
       background-image: none !important;
       filter: none !important;
     }
-    &:is(.fa-search,.fa-book,.fa-desktop,.fa-cube,.fa-user,.fa-users,.fa-undo,.fa-terminal,
-         .fa-power-off,.fa-question-circle,.fa-gear,.fa-gears,.fa-cog,.fa-cogs,.fa-sticky-note-o,
-         .fa-exchange,.fa-clock-o,.fa-globe,.fa-shield,.fa-refresh,.fa-history,.fa-file-text-o,.fa-file-o,
-         .fa-list,.fa-tasks,.fa-hdd-o,.fa-folder,.fa-database,.fa-key,.fa-sitemap,.fa-cubes,.fa-plug,
-         .fa-info,.fa-heartbeat,.fa-building,.fa-lock,.fa-unlock,.fa-floppy-o,.fa-retweet,.fa-list-alt,
-         .fa-list-ol,.fa-external-link,.pmx-itype-icon-processor,.pmx-itype-icon-memory)::before {
-      content: "" !important;
+    &:is(
+        .fa-search,
+        .fa-book,
+        .fa-desktop,
+        .fa-cube,
+        .fa-user,
+        .fa-users,
+        .fa-undo,
+        .fa-terminal,
+        .fa-power-off,
+        .fa-question-circle,
+        .fa-gear,
+        .fa-gears,
+        .fa-cog,
+        .fa-cogs,
+        .fa-sticky-note-o,
+        .fa-exchange,
+        .fa-clock-o,
+        .fa-globe,
+        .fa-shield,
+        .fa-refresh,
+        .fa-history,
+        .fa-file-text-o,
+        .fa-file-o,
+        .fa-list,
+        .fa-tasks,
+        .fa-hdd-o,
+        .fa-folder,
+        .fa-database,
+        .fa-key,
+        .fa-sitemap,
+        .fa-cubes,
+        .fa-plug,
+        .fa-info,
+        .fa-heartbeat,
+        .fa-building,
+        .fa-lock,
+        .fa-unlock,
+        .fa-floppy-o,
+        .fa-retweet,
+        .fa-list-alt,
+        .fa-list-ol,
+        .fa-external-link,
+        .pmx-itype-icon-processor,
+        .pmx-itype-icon-memory
+      )::before {
+      content: '' !important;
       display: inline-block;
       width: 15px;
       height: 15px;
@@ -687,7 +1200,9 @@ body.x-body {
       mask: var(--glyph) center / contain no-repeat;
     }
   }
-  .x-treelist-pve-nav .x-treelist-item-icon.fa-book { --glyph: pt-icon(layout-dashboard); }
+  .x-treelist-pve-nav .x-treelist-item-icon.fa-book {
+    --glyph: pt-icon(layout-dashboard);
+  }
   .x-tool-img.x-tool-close {
     background: var(--pt-muted) !important;
     mask: pt-icon(x) center / contain no-repeat;
@@ -697,10 +1212,10 @@ body.x-body {
     background: currentColor !important;
     mask: pt-icon(chevron-down) center / 14px no-repeat;
     filter: none !important;
-    opacity: .78;
+    opacity: 0.78;
   }
-  [id^="pveGlobalSearchField-"] .x-form-text-wrap::before {
-    content: "";
+  [id^='pveGlobalSearchField-'] .x-form-text-wrap::before {
+    content: '';
     position: absolute;
     margin: 7px 0 0 9px;
     width: 14px;
@@ -714,34 +1229,53 @@ body.x-body {
   }
   .x-menu {
     padding: 5px !important;
-    .x-menu-icon-separator { opacity: 0; }
-    .x-menu-item-link { padding-block: 5px; }
-    .x-menu-item-text { padding-inline-end: 10px; }
-    .x-menu-item-icon { top: 10px; left: 6px; }
-    .x-menu-item-separator { margin-block: 4px; }
+    .x-menu-icon-separator {
+      opacity: 0;
+    }
+    .x-menu-item-link {
+      padding-block: 5px;
+    }
+    .x-menu-item-text {
+      padding-inline-end: 10px;
+    }
+    .x-menu-item-icon {
+      top: 10px;
+      left: 6px;
+    }
+    .x-menu-item-separator {
+      margin-block: 4px;
+    }
   }
-  .x-grid-item-selected .x-tree-icon-custom, .x-tab.x-tab-active .x-tab-inner {
+  .x-grid-item-selected .x-tree-icon-custom,
+  .x-tab.x-tab-active .x-tab-inner {
     color: var(--pt-key) !important;
   }
 }
 
-
 /* Allow a node summary to fit beside both navigation panes on laptops. */
 @media (max-width: 1240px) {
   body.x-body {
-    .x-treelist-pve-nav { padding-inline: 2px; }
-    .x-toolbar:has(.x-treelist-pve-nav) { padding-inline: 0 !important; }
+    .x-treelist-pve-nav {
+      padding-inline: 2px;
+    }
+    .x-toolbar:has(.x-treelist-pve-nav) {
+      padding-inline: 0 !important;
+    }
   }
 }
 
 /* The node view gives its children a fixed 700px minimum, even when there
    is less room after dragging a splitter. Constrain the status table only.
    Keep canvas coordinates intact and the charts horizontally scrollable. */
-body.x-body .x-panel-body[id^="pveNodeSummary-"] { container-type: inline-size; }
+body.x-body .x-panel-body[id^='pveNodeSummary-'] {
+  container-type: inline-size;
+}
 @container (width < 720px) {
-  body.x-body .x-panel.x-column[id^="pveNodeStatus-"] {
+  body.x-body .x-panel.x-column[id^='pveNodeStatus-'] {
     max-width: 100%;
-    & > .x-panel-header { max-width: calc(100% - 14px); }
+    & > .x-panel-header {
+      max-width: calc(100% - 14px);
+    }
     & > .x-panel-bodyWrap > .x-panel-body {
       max-width: 100%;
       padding-block: 7px !important;
@@ -751,12 +1285,22 @@ body.x-body .x-panel-body[id^="pveNodeSummary-"] { container-type: inline-size; 
   }
 }
 @container (width < 660px) {
-  body.x-body .x-panel-body[id^="pveNodeStatus-"] .x-table-layout {
+  body.x-body .x-panel-body[id^='pveNodeStatus-'] .x-table-layout {
     table-layout: fixed;
     min-width: 500px;
-    .x-container.x-box-layout-ct { padding-bottom: 2px !important; }
-    .x-box-inner, .x-box-target, .x-box-target > .x-box-item { width: 100% !important; }
-    .x-box-layout-ct { padding-inline: 5px !important; }
-    .x-box-target > .x-component { height: auto !important; }
+    .x-container.x-box-layout-ct {
+      padding-bottom: 2px !important;
+    }
+    .x-box-inner,
+    .x-box-target,
+    .x-box-target > .x-box-item {
+      width: 100% !important;
+    }
+    .x-box-layout-ct {
+      padding-inline: 5px !important;
+    }
+    .x-box-target > .x-component {
+      height: auto !important;
+    }
   }
 }

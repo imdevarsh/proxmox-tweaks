@@ -89,9 +89,14 @@ the locked development tools and try the Worker locally.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm test
+pnpm run check
 pnpm dev
 ```
+
+Run `pnpm format` to format JavaScript, HTML, and CSS with Prettier.
+Use `pnpm format:check`
+to check formatting without writing files. `pnpm run check` runs the formatting
+check and tests, just as CI does.
 
 Open [the local Worker](http://localhost:8787/). Stop it with Ctrl+C, then
 run the following commands for a manual deployment to your Cloudflare account.

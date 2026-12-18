@@ -1,12 +1,12 @@
 import { normalizeHost, parseAddress, splitTarget, validTarget, targetRule } from './targets.js'
 
-const $ = (selector) => document.querySelector(selector)
-const all = (selector) => [...document.querySelectorAll(selector)]
-const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
-all('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)))
+const $ = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
+all('[data-icon]').forEach(el => (el.outerHTML = icon(el.dataset.icon)))
 
 const [presets, variants] = await Promise.all(
-  ['presets', 'variants'].map(key => fetch('/' + key + '.json').then(r => r.json()))
+  ['presets', 'variants'].map(key => fetch('/' + key + '.json').then(r => r.json())),
 )
 const names = Object.keys(presets)
 const colorKeys = ['Background', 'Surface', 'Accent', 'Text']
@@ -17,50 +17,88 @@ const fonts = {
   inter: 'Inter, system-ui, sans-serif',
   mono: 'ui-monospace, monospace',
 }
-const initial = { radius: 12, font: 'geist', target: 'standard', policy: 'auto', active: 'dark', linked: true }
+const initial = {
+  radius: 12,
+  font: 'geist',
+  target: 'standard',
+  policy: 'auto',
+  active: 'dark',
+  linked: true,
+}
 let state
 
 function luminance(color) {
   const [r, g, b] = color
     .slice(1)
     .match(/../g)
-    .map((c) => {
+    .map(c => {
       const n = parseInt(c, 16) / 255
       return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4
     })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
-const scheme = (colors) => (luminance(colors[1]) < 0.35 ? 'dark' : 'light')
+const scheme = colors => (luminance(colors[1]) < 0.35 ? 'dark' : 'light')
 function palette(name, tone) {
   const colors = scheme(presets[name]) === tone ? presets[name] : variants[name]
   return { name, colors: [...colors] }
 }
 const current = () => state[state.active]
-const other = () => state.active === 'dark' ? 'light' : 'dark'
+const other = () => (state.active === 'dark' ? 'light' : 'dark')
 function validPalette(value) {
-  return names.includes(value?.name) && Array.isArray(value.colors) && value.colors.length === 4 &&
+  return (
+    names.includes(value?.name) &&
+    Array.isArray(value.colors) &&
+    value.colors.length === 4 &&
     value.colors.every(c => typeof c === 'string' && hex.test(c) && c.toLowerCase() === c)
+  )
 }
 function restore() {
   try {
     const input = location.hash.slice(1) || localStorage.getItem('theme') || ''
     const data = JSON.parse(decodeURIComponent(input))
     const { radius, font, target } = data
-    if (typeof font === 'string' && Object.hasOwn(fonts, font) &&
-        Number.isInteger(radius) && radius >= 0 && radius <= 12 &&
-        typeof target === 'string' && validTarget(target)) {
+    if (
+      typeof font === 'string' &&
+      Object.hasOwn(fonts, font) &&
+      Number.isInteger(radius) &&
+      radius >= 0 &&
+      radius <= 12 &&
+      typeof target === 'string' &&
+      validTarget(target)
+    ) {
       // A previously saved single palette should keep its original appearance.
       if (validPalette(data)) {
         const active = scheme(data.colors)
         const opposite = active === 'light' ? 'dark' : 'light'
-        return { radius, font, target, active, policy: active, linked: true,
-          [active]: {name: data.name, colors: data.colors}, [opposite]: palette(data.name, opposite) }
+        return {
+          radius,
+          font,
+          target,
+          active,
+          policy: active,
+          linked: true,
+          [active]: { name: data.name, colors: data.colors },
+          [opposite]: palette(data.name, opposite),
+        }
       }
-      const {light, dark, active, policy, linked} = data
-      if (validPalette(light) && validPalette(dark) && ['light', 'dark'].includes(active) &&
-          (policy === 'auto' || policy === active) && typeof linked === 'boolean') {
-        return {radius, font, target, active, policy, linked,
-          light: {name: light.name, colors: light.colors}, dark: {name: dark.name, colors: dark.colors}}
+      const { light, dark, active, policy, linked } = data
+      if (
+        validPalette(light) &&
+        validPalette(dark) &&
+        ['light', 'dark'].includes(active) &&
+        (policy === 'auto' || policy === active) &&
+        typeof linked === 'boolean'
+      ) {
+        return {
+          radius,
+          font,
+          target,
+          active,
+          policy,
+          linked,
+          light: { name: light.name, colors: light.colors },
+          dark: { name: dark.name, colors: dark.colors },
+        }
       }
     }
   } catch {
@@ -119,7 +157,7 @@ function renderCards() {
       const tone = state.active
       return `<button class="card" data-mode="${tone}" aria-label="${name} (${tone})">
       <span class="picture">${artwork(colors, i)}
-        <span class="chips">${colors.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
+        <span class="chips">${colors.map(c => `<span style="background:${c}"></span>`).join('')}</span>
         <span class="tick">${icon('check')}</span>
       </span>
       <span class="card-label">${name}${icon(tone === 'dark' ? 'moon' : 'sun')}</span>
@@ -139,10 +177,13 @@ $('#policy').onchange = e => {
   if (state.policy !== 'auto') state.active = state.policy
   render()
 }
-all('.filters button').forEach(btn => btn.onclick = () => {
-  state.active = btn.dataset.mode
-  render()
-})
+all('.filters button').forEach(
+  btn =>
+    (btn.onclick = () => {
+      state.active = btn.dataset.mode
+      render()
+    }),
+)
 $('#linked').onchange = e => {
   state.linked = e.target.checked
   if (state.linked && current().name !== state[other()].name)
@@ -159,7 +200,7 @@ $('#presets').onclick = () => edit(false)
 $('#customize').onclick = () => edit(true)
 $('#colors').innerHTML = colorKeys
   .map(
-    (key) => `<div class="row">
+    key => `<div class="row">
   <label for="${key}">${key}</label>
   <div class="color"><input type="color" id="${key}"><input type="text" maxlength="7" aria-label="${key} hex" spellcheck="false"></div>
 </div>`,
@@ -179,15 +220,15 @@ all('.color').forEach((field, i) => {
     }
   }
   input.onblur = () => (input.value = current().colors[i])
-  input.onkeydown = (e) => {
+  input.onkeydown = e => {
     if (e.key === 'Enter') input.blur()
   }
 })
-$('#radius').oninput = (e) => {
+$('#radius').oninput = e => {
   state.radius = Number(e.target.value)
   render()
 }
-$('#font').onchange = (e) => {
+$('#font').onchange = e => {
   state.font = e.target.value
   render()
 }
@@ -285,9 +326,14 @@ function applyTarget(install) {
   if (standardToggle.checked) domains.add('standard')
   if (targetToggle.checked) {
     for (const input of all('.host')) {
-      const value = normalizeHost(input.value, input.closest('.host-row').querySelector('select').value)
+      const value = normalizeHost(
+        input.value,
+        input.closest('.host-row').querySelector('select').value,
+      )
       if (!value || domains.has(value)) {
-        input.setCustomValidity(value ? 'This domain is already listed.' : 'Enter a valid hostname and optional port.')
+        input.setCustomValidity(
+          value ? 'This domain is already listed.' : 'Enter a valid hostname and optional port.',
+        )
         input.reportValidity()
         return
       }
@@ -375,7 +421,7 @@ function render() {
     el.firstElementChild.value = colors[i]
     if (el.lastElementChild !== document.activeElement) el.lastElementChild.value = colors[i]
   })
-  $('#warning').hidden = [bg, panel].every((c) => {
+  $('#warning').hidden = [bg, panel].every(c => {
     const a = luminance(c) + 0.05,
       b = luminance(text) + 0.05
     return Math.max(a / b, b / a) >= 4.5
@@ -448,7 +494,7 @@ $('#source').onclose = () => URL.revokeObjectURL($('#download').href)
 $('#copy').onclick = () => copy($('textarea').value, 'CSS copied')
 for (const button of all('.close')) button.onclick = () => button.closest('dialog').close()
 for (const dialog of all('dialog'))
-  dialog.onclick = (e) => {
+  dialog.onclick = e => {
     if (e.target === dialog) dialog.close()
   }
 
@@ -472,11 +518,13 @@ const tasks = [
   ['14:02:16', 'pve-01', 'CT 103 - Start'],
 ]
 function table(headers, rows) {
-  return `<table><thead><tr>${headers.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+  return `<table><thead><tr>${headers.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 }
 function chart(label, id, data) {
-  const line = data.map((v, i) => `${i ? 'L' : 'M'}${(i * 300) / (data.length - 1)} ${100 - v}`).join(' ')
+  const line = data
+    .map((v, i) => `${i ? 'L' : 'M'}${(i * 300) / (data.length - 1)} ${100 - v}`)
+    .join(' ')
   return `<div class="chart panel ${id}"><b><em></em>${label}</b>
     <div class="plot">
       <div class="y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
@@ -538,7 +586,7 @@ function dashboard() {
       <div class="p-main">
         <div class="p-title"><strong>${storage ? 'local-lvm' : 'pve-01'}</strong><span class="online"><em></em>Online</span>
           ${storage ? '' : `<span class="p-button">${icon('square-terminal')} Shell</span><span class="p-button">${icon('power')} Reboot</span>`}</div>
-        <div class="p-tabs">${(storage ? ['Content', 'Summary', 'Permissions'] : ['Summary', 'Notes', 'Shell', 'System', 'Network', 'Disks']).map((t) => `<span>${t}</span>`).join('')}</div>
+        <div class="p-tabs">${(storage ? ['Content', 'Summary', 'Permissions'] : ['Summary', 'Notes', 'Shell', 'System', 'Network', 'Disks']).map(t => `<span>${t}</span>`).join('')}</div>
         <div class="stats">${stats
           .map(
             ([symbol, label, n, unit, percent]) => `<div class="stat panel">
@@ -579,6 +627,6 @@ function expand(on) {
   button.setAttribute('aria-label', button.title)
 }
 $('#expand').onclick = () => expand(!document.body.classList.contains('expanded'))
-window.addEventListener('keydown', (e) => {
+window.addEventListener('keydown', e => {
   if (e.key === 'Escape') expand(false)
 })

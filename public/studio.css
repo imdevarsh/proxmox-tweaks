@@ -184,9 +184,17 @@ aside {
   padding: 6px 8px;
   border-radius: 8px;
 }
-.modes .filters { margin: 12px 0 10px; }
-.modes .filters button { min-width: 0; }
-.modes .filters span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modes .filters {
+  margin: 12px 0 10px;
+}
+.modes .filters button {
+  min-width: 0;
+}
+.modes .filters span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .sync {
   display: flex;
   align-items: center;
@@ -195,7 +203,10 @@ aside {
   color: var(--muted);
   cursor: pointer;
 }
-.sync input { accent-color: var(--brand); margin: 0; }
+.sync input {
+  accent-color: var(--brand);
+  margin: 0;
+}
 .tabs {
   height: 50px;
   border-bottom: 1px solid var(--line);
@@ -499,12 +510,18 @@ output {
   padding: 10px;
   font-size: 13px;
 }
-#continue:disabled { opacity: 0.5; cursor: not-allowed; }
+#continue:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 #scope {
   font-size: 14px;
   padding: clamp(16px, 5vw, 24px);
 }
-#scope-title { margin-bottom: 6px; text-wrap: balance; }
+#scope-title {
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
 .choice {
   display: flex;
   align-items: center;
@@ -514,14 +531,19 @@ output {
   font-weight: 550;
   cursor: pointer;
 }
-.choice + .choice { border-top: 1px solid var(--line); }
+.choice + .choice {
+  border-top: 1px solid var(--line);
+}
 .choice small {
   display: block;
   margin-top: 3px;
   color: var(--muted);
-  font: 400 12px/1.45 Geist, system-ui, sans-serif;
+  font:
+    400 12px/1.45 Geist,
+    system-ui,
+    sans-serif;
 }
-.choice input[type="checkbox"] {
+.choice input[type='checkbox'] {
   appearance: none;
   flex: none;
   width: 36px;
@@ -535,18 +557,27 @@ output {
   cursor: pointer;
 }
 .choice input::before {
-  content: "";
+  content: '';
   display: block;
   width: 15px;
   height: 15px;
   border-radius: 50%;
   background: Canvas;
 }
-.choice input:checked { background: var(--brand); }
-.choice input:checked::before { transform: translateX(15px); }
+.choice input:checked {
+  background: var(--brand);
+}
+.choice input:checked::before {
+  transform: translateX(15px);
+}
 @media (forced-colors: active) {
-  .choice input[type="checkbox"] { appearance: auto; width: 21px; }
-  .choice input::before { display: none; }
+  .choice input[type='checkbox'] {
+    appearance: auto;
+    width: 21px;
+  }
+  .choice input::before {
+    display: none;
+  }
 }
 #scope .actions {
   padding-top: 16px;
@@ -554,22 +585,49 @@ output {
   justify-content: flex-end;
   flex-wrap: wrap;
 }
-#address { margin-bottom: 16px; font-size: 13px; }
+#address {
+  margin-bottom: 16px;
+  font-size: 13px;
+}
 @media (max-width: 360px) {
-  #scope .actions button { flex: 1; padding-inline: 8px; }
+  #scope .actions button {
+    flex: 1;
+    padding-inline: 8px;
+  }
 }
 #private-css {
   all: unset;
   text-decoration: underline;
   cursor: pointer;
 }
-#private-css:focus-visible { outline: 2px solid var(--brand); }
-.host-row { display: flex; gap: 8px; margin-top: 8px; }
-.protocol { padding: 0 6px; font-size: 13px; }
-#address #http-warning { color: var(--ink); border-left: 3px solid #df8b36; padding-left: 10px; }
-.host-row .host { min-width: 0; }
-.host-row button { font-size: 20px; width: 38px; flex: none; }
-#add-host { margin-top: 6px; }
+#private-css:focus-visible {
+  outline: 2px solid var(--brand);
+}
+.host-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.protocol {
+  padding: 0 6px;
+  font-size: 13px;
+}
+#address #http-warning {
+  color: var(--ink);
+  border-left: 3px solid #df8b36;
+  padding-left: 10px;
+}
+.host-row .host {
+  min-width: 0;
+}
+.host-row button {
+  font-size: 20px;
+  width: 38px;
+  flex: none;
+}
+#add-host {
+  margin-top: 6px;
+}
 .host:invalid {
   border-color: #d95b36;
 }
@@ -657,7 +715,8 @@ textarea {
     0 18px 56px -14px #08091abc;
   border-radius: 27px;
   padding: 10px;
-  background: linear-gradient(120deg, #ffffff0f, #ffffff26 30%, #f9bfff52 65%, #ffffff0a), #ffffff09;
+  background:
+    linear-gradient(120deg, #ffffff0f, #ffffff26 30%, #f9bfff52 65%, #ffffff0a), #ffffff09;
   border: 1px solid #ffffff82;
   backdrop-filter: blur(18px) saturate(1.45);
 }
@@ -1007,8 +1066,16 @@ textarea {
 }
 #preview:has(.login) {
   background:
-    radial-gradient(ellipse at 30% 8%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
-    radial-gradient(ellipse at 75% 88%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 45%),
+    radial-gradient(
+      ellipse at 30% 8%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 75% 88%,
+      color-mix(in srgb, var(--accent) 11%, transparent),
+      transparent 45%
+    ),
     var(--bg);
 }
 .login {
@@ -1144,7 +1211,8 @@ option {
   --brand: #653cdc;
   body {
     background-color: #eceafb;
-    background-image: linear-gradient(145deg, #f9fafff0, #edecffb3 52%, #fcf3ffda), url(/aurora.svg);
+    background-image:
+      linear-gradient(145deg, #f9fafff0, #edecffb3 52%, #fcf3ffda), url(/aurora.svg);
   }
   aside {
     background: #fcfcffed;
@@ -1187,7 +1255,18 @@ option {
   dialog p {
     color: #544e67;
   }
-  :is(nav button, #guide, #expand, .view, dialog .button, #editor select, .protocol, .host, option, .color) {
+  :is(
+    nav button,
+    #guide,
+    #expand,
+    .view,
+    dialog .button,
+    #editor select,
+    .protocol,
+    .host,
+    option,
+    .color
+  ) {
     background: #ffffffe0;
     border-color: var(--line);
     color: var(--ink);
@@ -1425,8 +1504,17 @@ option {
 }
 
 @media (max-height: 720px) {
-  .modes { padding: 8px 14px; }
-  .modes .filters { margin: 6px 0; }
-  aside { overflow-y: auto; }
-  #gallery, #editor { min-height: 140px; }
+  .modes {
+    padding: 8px 14px;
+  }
+  .modes .filters {
+    margin: 6px 0;
+  }
+  aside {
+    overflow-y: auto;
+  }
+  #gallery,
+  #editor {
+    min-height: 140px;
+  }
 }

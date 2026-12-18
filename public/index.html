@@ -12,7 +12,7 @@
     <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Set the studio appearance before CSS paints, while the preset files load.
-      (() => {
+      ;(() => {
         let mode
         try {
           mode = localStorage.getItem('appearance')
@@ -27,10 +27,13 @@
             mode = theme.active
             // Legacy single-palette links infer appearance from panel luminance.
             if (!mode && theme.colors) {
-              const [r, g, b] = theme.colors[1].slice(1).match(/../g).map(hex => {
-                const n = parseInt(hex, 16) / 255
-                return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4
-              })
+              const [r, g, b] = theme.colors[1]
+                .slice(1)
+                .match(/../g)
+                .map(hex => {
+                  const n = parseInt(hex, 16) / 255
+                  return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4
+                })
               if (0.2126 * r + 0.7152 * g + 0.0722 * b >= 0.35) mode = 'light'
             }
           } catch {
@@ -47,12 +50,18 @@
     <header>
       <h1><img src="/logo.svg" alt="" />Proxmox Tweaks</h1>
       <nav>
-        <button id="appearance" aria-label="Switch studio appearance"><i data-icon="sun"></i></button>
+        <button id="appearance" aria-label="Switch studio appearance">
+          <i data-icon="sun"></i>
+        </button>
         <button id="guide" class="plain" aria-label="Installation guide">
           <i data-icon="book-open"></i><span>Install guide</span>
         </button>
-        <button id="code" aria-label="View CSS"><i data-icon="code-xml"></i><span>View CSS</span></button>
-        <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog"><i data-icon="download"></i><span>Install<span class="long"> with Stylus</span></span></button>
+        <button id="code" aria-label="View CSS">
+          <i data-icon="code-xml"></i><span>View CSS</span>
+        </button>
+        <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog">
+          <i data-icon="download"></i><span>Install<span class="long"> with Stylus</span></span>
+        </button>
       </nav>
     </header>
     <main>
@@ -71,12 +80,16 @@
               <button data-mode="light"><i data-icon="sun"></i><span>Light</span></button>
               <button data-mode="dark"><i data-icon="moon"></i><span>Dark</span></button>
             </div>
-            <label class="sync"><input type="checkbox" id="linked" />Use the same preset for both</label>
+            <label class="sync"
+              ><input type="checkbox" id="linked" />Use the same preset for both</label
+            >
           </div>
         </div>
         <div class="tabs">
           <button id="presets" aria-pressed="true"><i data-icon="palette"></i>Presets</button>
-          <button id="customize" aria-pressed="false"><i data-icon="sliders-horizontal"></i>Customize</button>
+          <button id="customize" aria-pressed="false">
+            <i data-icon="sliders-horizontal"></i>Customize
+          </button>
         </div>
         <section id="gallery">
           <div id="cards"></div>
@@ -88,7 +101,9 @@
           </div>
           <div id="colors"></div>
           <p id="warning" hidden>Low text contrast. Try a lighter or darker text color.</p>
-          <div class="row"><label for="radius">Corner radius</label><output for="radius"></output></div>
+          <div class="row">
+            <label for="radius">Corner radius</label><output for="radius"></output>
+          </div>
           <input id="radius" type="range" min="0" max="12" />
           <label for="font">Font family</label>
           <select id="font">
@@ -141,17 +156,24 @@
           >.
         </li>
         <li>
-          Choose a preset. Follow Proxmox uses your Proxmox color theme, including the system setting in Auto.
-          Use the sun and moon tabs to preview each variant. Uncheck the shared preset to mix two themes.
+          Choose a preset. Follow Proxmox uses your Proxmox color theme, including the system
+          setting in Auto. Use the sun and moon tabs to preview each variant. Uncheck the shared
+          preset to mix two themes.
         </li>
-        <li>Click <b>Install with Stylus</b>. Choose <b>Custom hosts</b> to list one or more HTTP or HTTPS hosts, each with an optional port. Turn off <b>Port 8006</b> to use only those hosts.</li>
+        <li>
+          Click <b>Install with Stylus</b>. Choose <b>Custom hosts</b> to list one or more HTTP or
+          HTTPS hosts, each with an optional port. Turn off <b>Port 8006</b> to use only those
+          hosts.
+        </li>
         <li>Click <b>Continue to Stylus</b> and confirm in the new tab. Reload Proxmox VE.</li>
       </ol>
       <p>
-        If the file opens as text, use View CSS to copy it into a new Stylus UserCSS style. To switch themes,
-        select <b>Reinstall style</b> in Stylus.
+        If the file opens as text, use View CSS to copy it into a new Stylus UserCSS style. To
+        switch themes, select <b>Reinstall style</b> in Stylus.
       </p>
-      <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog"><i data-icon="download"></i>Install with Stylus</button>
+      <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog">
+        <i data-icon="download"></i>Install with Stylus
+      </button>
     </dialog>
     <dialog id="scope" aria-labelledby="scope-title">
       <form method="dialog">
@@ -173,15 +195,25 @@
                 <option value="https">HTTPS</option>
                 <option value="http">HTTP</option>
               </select>
-              <input class="host" placeholder="pve.example.com:8443" autocapitalize="none"
-                spellcheck="false" autocomplete="off" />
+              <input
+                class="host"
+                placeholder="pve.example.com:8443"
+                autocapitalize="none"
+                spellcheck="false"
+                autocomplete="off"
+              />
               <button type="button" class="button">×</button>
             </div>
           </template>
           <button type="button" id="add-host" class="plain">+ Add another host</button>
-          <p id="http-warning" role="status" hidden>HTTP is unencrypted. Anyone who can intercept the connection can read your login details.</p>
-          <p id="privacy">Installation and updates send the listed hostnames to the studio.
-            <button type="button" id="private-css">View CSS</button> to copy or download privately.</p>
+          <p id="http-warning" role="status" hidden>
+            HTTP is unencrypted. Anyone who can intercept the connection can read your login
+            details.
+          </p>
+          <p id="privacy">
+            Installation and updates send the listed hostnames to the studio.
+            <button type="button" id="private-css">View CSS</button> to copy or download privately.
+          </p>
         </div>
         <div class="actions">
           <button type="button" class="button close">Cancel</button>
