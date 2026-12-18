@@ -187,7 +187,10 @@ function renderCards() {
       const tone = state.active
       return `<button class="card" data-name="${name}" data-mode="${tone}" aria-label="${name} (${tone})">
       <span class="picture">${artwork(colors, names.indexOf(name))}
-        <span class="chips">${colors.map(c => `<span style="background:${c}"></span>`).join('')}</span>
+        <span class="chips">${colors
+          .slice(0, 4)
+          .map(c => `<span style="background:${c}"></span>`)
+          .join('')}</span>
         <span class="tick">${icon('check')}</span>
       </span>
       <span class="card-label">${favorites.includes(name) ? '★ ' : ''}${name}${icon(tone === 'dark' ? 'moon' : 'sun')}</span>
@@ -443,6 +446,7 @@ function render() {
     state.layout !== defaultLayout ||
     radius !== initial.radius ||
     font !== initial.font ||
+    colors.length !== base.length ||
     colors.some((c, i) => c !== base[i])
   const resolved = displayedColors()
   const [bg, panel, accent, text, cpu, secondary, disk] = resolved

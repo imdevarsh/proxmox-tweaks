@@ -288,3 +288,23 @@ test('multiline tips size to content within the viewport', async () => {
   assert.match(tip, /max-width: calc\(100vw - 16px\) !important/)
   assert.match(tip, /\.x-tip-body\s*\{\s*width: auto !important;\s*height: auto !important/)
 })
+
+test('both tones define complete palettes with readable UI and distinct chart colours', () => {
+  for (const group of [theme.presets, theme.variants]) {
+    for (const [name, colors] of Object.entries(group)) {
+      assert.equal(colors.length, 16, name)
+      for (const color of colors) assert.match(color, /^#[0-9a-f]{6}$/, name)
+      const [, panel, , text, cpu, memory, disk, , sidebar, selection] = colors
+      assert.equal(new Set([cpu, memory, disk]).size, 3, name)
+      for (const surface of [sidebar, selection]) {
+        assert.ok(contrastRatio(text, surface) >= 4.5, name)
+      }
+      for (const color of [cpu, memory, disk, colors[15]]) {
+        assert.ok(contrastRatio(color, panel) >= 3, name)
+      }
+      for (const color of colors.slice(10, 15)) {
+        assert.ok(contrastRatio(color, panel) >= 4.5, name)
+      }
+    }
+  }
+})
