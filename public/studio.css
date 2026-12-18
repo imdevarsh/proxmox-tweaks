@@ -12,6 +12,10 @@
 }
 :root {
   --line: #ffffff1a;
+  --control-bg: #292830;
+  --control-border: #ffffff24;
+  --control-hover: #3b3a45;
+  --control-hover-border: #ffffff45;
   --muted: #a7a6b2;
   --ink: #faf9ff;
   --brand: #c4a9ff;
@@ -45,8 +49,8 @@ button,
 .view,
 select,
 input:not([type='range']) {
-  background: #292830;
-  border: 1px solid #ffffff24;
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   box-shadow: 0 1px 2px #0001;
 }
@@ -72,8 +76,8 @@ button,
 button:hover,
 .button:hover,
 .view:hover {
-  background: #3b3a45;
-  border-color: #ffffff45;
+  background: var(--control-hover);
+  border-color: var(--control-hover-border);
 }
 button:focus-visible,
 .button:focus-visible,
@@ -1229,6 +1233,10 @@ option {
 :root.light {
   color-scheme: light;
   --line: #33215f20;
+  --control-bg: #ffffffe0;
+  --control-border: var(--line);
+  --control-hover: white;
+  --control-hover-border: #653cdc80;
   --muted: #645e78;
   --ink: #1f1a31;
   --brand: #653cdc;
