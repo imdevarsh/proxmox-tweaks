@@ -44,7 +44,7 @@ Extract the release ZIP or clone this repository. From its root, run the
 following command with Node.js 22.12 or newer. Local use requires no packages or build step.
 
 ```sh
-node server.js
+node src/server.js
 ```
 
 1. Open [the local studio](http://127.0.0.1:8080/).
@@ -85,7 +85,7 @@ If you want to keep a hostname private, choose **View CSS** and copy or
 download the style. The browser adds the hostname locally. Reapply manual
 copies to pick up updates.
 
-The Node server listens on loopback by default. Use `node server.js --port 8081`
+The Node server listens on loopback by default. Use `node src/server.js --port 8081`
 to change ports or `--host` to change the bind address. Restart after editing
 assets. Keep the repository and environment files outside any web root.
 
@@ -127,15 +127,16 @@ root of its domain. To use a custom domain, add one under the Worker's
 - `public/presets.json` and `public/variants.json` define paired palettes in background, surface, accent
   and text order. The first palette is the default.
 - `public/studio.js` handles previews, editing and link generation.
-- `proxmox.css` targets the desktop Ext JS UI. Changes to Proxmox selectors
+- `src/proxmox.css` targets the desktop Ext JS UI. Changes to Proxmox selectors
   may require updates. Checked on Proxmox VE 9.3.1.
-- `server.js` and `worker.js` share `style.js` to generate self-contained styles at
+- `src/server.js` and `src/worker.js` share `src/style.js` to generate self-contained styles at
   `/styles/auto/<light>/<dark>/<radius>/<font>/<target>/proxmox-tweaks.user.css`.
   Fixed links use `light/<palette>` or `dark/<palette>` in place of
   `auto/<light>/<dark>`. Legacy paths with just `<palette>` also work.
   Lucide icons and the optional Geist font are embedded with their licenses.
   The UserCSS version comes from `package.json`.
-- Run `node --test` for the generator and asset tests.
+- Run `node --test` for the generator and asset tests in `tests/`.
+- `scripts/build.js` stages Worker assets and `scripts/release.js` packages releases.
 
 ## Prepare a release
 

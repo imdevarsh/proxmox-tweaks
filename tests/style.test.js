@@ -1,14 +1,27 @@
 import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { files, loadTheme, read } from './assets.js'
-import { normalizeHost, targetRule } from './public/targets.js'
-import { luminance, styleResponse } from './style.js'
+import { files, loadTheme, read } from '../src/assets.js'
+import { normalizeHost, targetRule } from '../public/targets.js'
+import { contrastRatio, luminance } from '../public/colors.js'
+import { styleResponse } from '../src/style.js'
 
 const theme = loadTheme()
 function path(colors = theme.presets.Aurora, radius = 12, font = 'geist', target = 'standard') {
   return `/styles/${colors.map(c => c.slice(1)).join('-')}/${radius}/${font}/${target}/proxmox-tweaks.user.css`
 }
+
+function assertReadable([bg, panel, accent, text], fg, name) {
+  assert.ok(contrastRatio(bg, text) >= 4.5, name)
+  assert.ok(contrastRatio(panel, text) >= 4.5, name)
+  assert.ok(contrastRatio(accent, fg === '#fff' ? '#ffffff' : fg) >= 4.5, name)
+}
+
+test('contrast ranges from identical colors to black and white', () => {
+  assert.equal(contrastRatio('#123456', '#123456'), 1)
+  assert.equal(contrastRatio('#000000', '#ffffff'), 21)
+  assert.equal(contrastRatio('#ffffff', '#000000'), 21)
+})
 
 for (const [name, colors] of Object.entries(theme.presets)) {
   test(name + ' is self-contained and readable', async () => {
@@ -24,16 +37,8 @@ for (const [name, colors] of Object.entries(theme.presets)) {
     assert.match(css, /data:font\/woff2;base64,/)
     assert.match(css, /data:image\/svg\+xml;base64,/)
     assert.doesNotMatch(css, /pt-icon\(|url\(["']?https?:\/\//)
-    const [bg, panel, accent, text] = colors
     const fg = css.match(/--pt-on-accent: (#[a-f0-9]+);/)[1]
-    for (const pair of [
-      [bg, text],
-      [panel, text],
-      [accent, fg === '#fff' ? '#ffffff' : fg],
-    ]) {
-      const [low, high] = pair.map(luminance).sort((a, b) => a - b)
-      assert.ok((high + 0.05) / (low + 0.05) >= 4.5)
-    }
+    assertReadable(colors, fg, name)
   })
 }
 test('custom settings and hostname', async () => {
@@ -65,7 +70,7 @@ test('reject malformed paths, invalid options and writes', () => {
   assert.equal(styleResponse(theme, path(), 'HEAD').body, null)
 })
 test('only named assets are public', () => {
-  for (const name of ['.env', '..env.swp', '../.env', '.git/config', 'server.js', '%2eenv']) {
+  for (const name of ['.env', '..env.swp', '../.env', '.git/config', 'src/server.js', '%2eenv']) {
     assert.ok(!files.has(name))
     assert.equal(styleResponse(theme, '/' + name, 'GET').status, 404)
   }
@@ -80,14 +85,7 @@ test('every preset has a legible counterpart of the opposite tone', () => {
   for (const [name, [bg, panel, accent, text]] of Object.entries(theme.variants)) {
     assert.notEqual(luminance(panel) < 0.35, luminance(theme.presets[name][1]) < 0.35, name)
     const fg = luminance(accent) > 0.18 ? '#080808' : '#ffffff'
-    for (const pair of [
-      [bg, text],
-      [panel, text],
-      [accent, fg],
-    ]) {
-      const [low, high] = pair.map(luminance).sort((a, b) => a - b)
-      assert.ok((high + 0.05) / (low + 0.05) >= 4.5, name)
-    }
+    assertReadable([bg, panel, accent, text], fg, name)
   }
 })
 

@@ -10,14 +10,14 @@
     "format": "prettier --write \"**/*.{js,html,css}\"",
     "format:check": "prettier --check \"**/*.{js,html,css}\"",
     "check": "pnpm run format:check && pnpm test",
-    "start": "node server.js",
+    "start": "node src/server.js",
     "test": "node --test",
     "dev": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler dev",
     "deploy": "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV=false wrangler deploy",
     "changeset": "changeset",
     "release:status": "changeset status --allow-no-changes",
     "release:version": "changeset version",
-    "release": "node release.js"
+    "release": "node scripts/release.js"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 export const files = new Map([
+  ['colors.js', 'text/javascript'],
   ['targets.js', 'text/javascript'],
   ['index.html', 'text/html'],
   ['studio.css', 'text/css'],
@@ -15,7 +16,7 @@ export const files = new Map([
   ['lucide-LICENSE.txt', 'text/plain'],
 ])
 
-export const read = path => readFileSync(new URL(path, import.meta.url))
+export const read = path => readFileSync(new URL('../' + path, import.meta.url))
 const text = name => read('public/' + name).toString()
 
 // Embed the assets once at startup or build time. Installed styles work offline.
@@ -25,7 +26,7 @@ export function loadTheme() {
       ([, name, body]) => [name, body],
     ),
   )
-  const css = read('proxmox.css')
+  const css = read('src/proxmox.css')
     .toString()
     .replace(/pt-icon\(([a-z0-9-]+)\)/g, (_, name) => {
       if (!symbols.has(name)) throw Error('Unknown icon ' + name)

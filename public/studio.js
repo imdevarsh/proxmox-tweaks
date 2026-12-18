@@ -1,3 +1,4 @@
+import { contrastRatio, onAccent, scheme } from './colors.js'
 import { normalizeHost, parseAddress, splitTarget, validTarget, targetRule } from './targets.js'
 
 const $ = selector => document.querySelector(selector)
@@ -27,17 +28,6 @@ const initial = {
 }
 let state
 
-function luminance(color) {
-  const [r, g, b] = color
-    .slice(1)
-    .match(/../g)
-    .map(c => {
-      const n = parseInt(c, 16) / 255
-      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4
-    })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-const scheme = colors => (luminance(colors[1]) < 0.35 ? 'dark' : 'light')
 function palette(name, tone) {
   const colors = scheme(presets[name]) === tone ? presets[name] : variants[name]
   return { name, colors: [...colors] }
@@ -406,7 +396,7 @@ function render() {
     text,
     radius: radius + 'px',
     font: fonts[font],
-    on: luminance(accent) > 0.18 ? '#080808' : 'white',
+    on: onAccent(accent),
     green: light ? '#13815c' : '#42d49b',
     secondary: light ? '#8056d5' : '#ad91ff',
   }))
@@ -421,11 +411,7 @@ function render() {
     el.firstElementChild.value = colors[i]
     if (el.lastElementChild !== document.activeElement) el.lastElementChild.value = colors[i]
   })
-  $('#warning').hidden = [bg, panel].every(c => {
-    const a = luminance(c) + 0.05,
-      b = luminance(text) + 0.05
-    return Math.max(a / b, b / a) >= 4.5
-  })
+  $('#warning').hidden = [bg, panel].every(c => contrastRatio(c, text) >= 4.5)
   $('#radius').value = radius
   $('output').textContent = radius + 'px'
   $('#font').value = font

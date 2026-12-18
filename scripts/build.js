@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { files, loadTheme, read } from './assets.js'
+import { files, loadTheme, read } from '../src/assets.js'
 
 // Stage only public files. Never use the checkout as the static asset root.
 mkdirSync('.generated/public', { recursive: true })

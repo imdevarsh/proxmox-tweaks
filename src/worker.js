@@ -1,4 +1,4 @@
-import theme from './.generated/theme.json'
+import theme from '../.generated/theme.json'
 import { styleResponse } from './style.js'
 
 // Workers Static Assets serves matching files before invoking this handler.

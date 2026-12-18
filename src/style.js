@@ -1,22 +1,12 @@
-import { targetRule, validTarget } from './public/targets.js'
+import { onAccent, rgb, scheme } from '../public/colors.js'
+import { targetRule, validTarget } from '../public/targets.js'
 
+export { luminance } from '../public/colors.js'
 const fonts = {
   geist: '"PT Geist", system-ui, sans-serif',
   system: 'system-ui, -apple-system, "Segoe UI", sans-serif',
   inter: 'Inter, "Segoe UI", system-ui, sans-serif',
   mono: 'ui-monospace, "Cascadia Mono", "Liberation Mono", monospace',
-}
-const rgb = color =>
-  color
-    .slice(1)
-    .match(/../g)
-    .map(n => parseInt(n, 16))
-export function luminance(color) {
-  const [r, g, b] = rgb(color).map(n => {
-    const x = n / 255
-    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
-  })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
 function chartRotation(accent) {
@@ -52,7 +42,7 @@ function variables(colors, radius, font, dark) {
   --pt-panel: ${panel};
   --pt-accent: ${accent};
   --pt-text: ${text};
-  --pt-on-accent: ${luminance(accent) > 0.18 ? '#080808' : '#fff'};
+  --pt-on-accent: ${onAccent(accent)};
   --pt-radius: ${radius}px;
   --pt-font: ${fonts[font]};
   --pt-icon-filter: ${dark ? 'invert(.85) hue-rotate(180deg)' : 'none'};
@@ -73,7 +63,7 @@ export function usercss(theme, colors, radius, font, target, mode = 'fixed', nig
   }
   const name = mode === 'auto' ? title(colors) + ' / ' + title(night) : title(colors)
   const root = ':root:has(body.x-body)'
-  const dark = mode === 'fixed' ? luminance(colors[1]) < 0.35 : mode === 'dark'
+  const dark = mode === 'fixed' ? scheme(colors) === 'dark' : mode === 'dark'
   let palette = root + ' ' + variables(colors, radius, font, dark)
   if (mode === 'auto') {
     // PVE omits the dark stylesheet in light mode and adds a media

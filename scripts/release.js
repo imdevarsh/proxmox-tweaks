@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { zipSync } from 'fflate'
-import { files, loadTheme, read } from './assets.js'
-import { usercss } from './style.js'
+import { files, loadTheme, read } from '../src/assets.js'
+import { usercss } from '../src/style.js'
 
 const theme = loadTheme()
 const {
@@ -25,17 +25,17 @@ const sources = [
   '.changeset/README.md',
   'README.md',
   'docs/studio.png',
-  'proxmox.css',
+  'src/proxmox.css',
   'package.json',
   'pnpm-lock.yaml',
   'pnpm-workspace.yaml',
-  'assets.js',
-  'build.js',
-  'release.js',
-  'server.js',
-  'style.js',
-  'style.test.js',
-  'worker.js',
+  'src/assets.js',
+  'scripts/build.js',
+  'scripts/release.js',
+  'src/server.js',
+  'src/style.js',
+  'tests/style.test.js',
+  'src/worker.js',
   'wrangler.jsonc',
   ...[...files.keys()].map(file => 'public/' + file),
 ]
@@ -56,7 +56,9 @@ const artifacts = {
 mkdirSync('dist', { recursive: true })
 writeFileSync(
   'dist/RELEASE.md',
-  '**In most cases, you should install Proxmox Tweaks from [the website](https://proxmox-tweaks.devarsh.me/).**\n\n' + notes + '\n',
+  '**In most cases, you should install Proxmox Tweaks from [the website](https://proxmox-tweaks.devarsh.me/).**\n\n' +
+    notes +
+    '\n',
 )
 let sums = ''
 for (const [file, data] of Object.entries(artifacts)) {
