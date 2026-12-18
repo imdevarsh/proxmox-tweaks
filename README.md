@@ -33,10 +33,29 @@ using the dark stylesheet link on the Proxmox page. No script runs in Proxmox.
   selects its matching counterpart by default.
 - Uncheck **Use the same preset for both** to mix presets, for example Glacier
   for light and Midnight for dark. Custom colors are independent. The font,
-  corner radius and target apply to both.
+  corner radius, layout settings and target apply to both.
 - Choose **Always light** or **Always dark** to install a fixed appearance.
   Existing single-palette links and saved choices keep their original mode.
   To upgrade, choose **Follow Proxmox** and reinstall once from the studio.
+
+### Customize and save
+
+- **More colors** controls CPU, memory, disk, borders, the sidebar and selections.
+  **Status and icons** controls running, stopped, warning, error, tree icon and
+  scrollbar colors. Select **Auto** to restore an individual default. Warning
+  and critical indicators follow the states set by Proxmox.
+- **Layout and effects** adjusts density, text size, shadows, primary buttons,
+  alternating table rows and logo visibility.
+- **Randomize** replaces the active palette. **Copy to light** or **Copy to dark**
+  replaces the other palette's colors. **Undo** and **Redo** work within the session.
+- Pin a built-in preset to move it to the top. **My themes** saves named themes
+  in this browser and imports or exports JSON. Loading a theme preserves the
+  current installation target. Saved themes and JSON exports omit custom hosts.
+- The editor suggests alternatives for low contrast. Use the sliders beside
+  the preview screen menu to compare against an approximate stock appearance
+  or simulate three types of color vision deficiency. These preview options
+  stay out of the installed style. Try **VM summary** for warning and critical
+  meters, **Network** for status colors and **Dialog** for buttons and shadows.
 
 ## Run the studio
 
@@ -131,6 +150,8 @@ root of its domain. To use a custom domain, add one under the Worker's
   may require updates. Checked on Proxmox VE 9.3.1.
 - `src/server.js` and `src/worker.js` share `src/style.js` to generate self-contained styles at
   `/styles/auto/<light>/<dark>/<radius>/<font>/<target>/proxmox-tweaks.user.css`.
+  Palettes can append optional hex colors with `a` for intermediate automatic
+  values. Non-default layouts append six digits to the font after a hyphen.
   Fixed links use `light/<palette>` or `dark/<palette>` in place of
   `auto/<light>/<dark>`. Legacy paths with just `<palette>` also work.
   Lucide icons and the optional Geist font are embedded with their licenses.

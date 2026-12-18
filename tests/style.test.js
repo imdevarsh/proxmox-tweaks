@@ -225,3 +225,66 @@ test('studio sets appearance before loading CSS or waiting for presets', () => {
   assert.equal(firstPaint(null), false)
   assert.equal(firstPaint({}, '#%'), false)
 })
+
+test('optional colors override each palette independently and preserve automatic slots', async () => {
+  const base = 'ffffff-eeeeee-112233-111111'
+  const url = `/styles/auto/${base}-a-121212-a-343434/${base}-565656-a-787878/8/system/standard/proxmox-tweaks.user.css`
+  const response = styleResponse(theme, url, 'GET')
+  assert.equal(response.status, 200)
+  const [day, night] = (await response.text()).split(':root:has(body.x-body):has(')
+  assert.match(day, /--pt-cpu: #112233;/)
+  assert.match(day, /--pt-memory: #121212;/)
+  assert.match(day, /--pt-disk: #13815c;/)
+  assert.match(day, /--pt-line: #343434;/)
+  assert.match(night, /--pt-cpu: #565656;/)
+  assert.match(night, /--pt-memory: #ad91ff;/)
+  assert.match(night, /--pt-disk: #787878;/)
+  for (const suffix of ['-abc', '-a-a-a-a-a', '-12345', '--']) {
+    assert.ok(styleResponse(theme, url.replace('-a-121212-a-343434', suffix), 'GET').status >= 400)
+  }
+})
+
+test('advanced palette and layout survive installation without leaking overrides into dark mode', async () => {
+  const base = 'ffffff-eeeeee-112233-111111'
+  const extra = 'a-a-a-333333-444444-555555-666666-777777-888888-999999-aaaaaa-bbbbbb'
+  const url = `/styles/auto/${base}-${extra}/${base}/8/system-022211/standard/proxmox-tweaks.user.css`
+  const response = styleResponse(theme, url, 'GET')
+  assert.equal(response.status, 200)
+  const css = await response.text()
+  const [day, night] = css.split(':root:has(body.x-body):has(')
+  for (const [i, key] of [
+    'border',
+    'sidebar',
+    'selection',
+    'running',
+    'stopped',
+    'warn',
+    'danger',
+    'icons',
+    'scroll',
+  ].entries()) {
+    assert.ok(day.includes(`--pt-${key}: #${(i + 3).toString(16).repeat(6)};`))
+  }
+  assert.ok(night.includes('--pt-border: initial;'))
+  assert.ok(night.includes('--pt-selection: initial;'))
+  for (const token of [
+    'padding-block: 5px',
+    'font-size: 14px',
+    '0 5px 14px',
+    'background: var(--pt-soft)',
+    'nth-child(even)',
+    'visibility: hidden',
+  ])
+    assert.ok(css.includes(token))
+  for (const bad of ['022212', '032211', '00000', '0000000', '00000a'])
+    assert.ok(styleResponse(theme, url.replace('022211', bad), 'GET').status >= 400)
+  assert.ok(styleResponse(theme, url.replace(extra, extra + '-aaaaaa'), 'GET').status >= 400)
+})
+
+test('multiline tips size to content within the viewport', async () => {
+  const css = await styleResponse(theme, path(), 'GET').text()
+  const tip = css.split('.x-tip:has(.x-tip-body br) {')[1]?.split('}')[0]
+  assert.match(tip, /width: max-content !important/)
+  assert.match(tip, /max-width: calc\(100vw - 16px\) !important/)
+  assert.match(tip, /\.x-tip-body\s*\{\s*width: auto !important;\s*height: auto !important/)
+})

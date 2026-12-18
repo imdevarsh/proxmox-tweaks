@@ -3,7 +3,7 @@
   --pt-muted: color-mix(in srgb, var(--pt-text) 70%, var(--pt-panel));
   --pt-raised: color-mix(in srgb, var(--pt-text) 5%, var(--pt-panel));
   --pt-hover: color-mix(in srgb, var(--pt-text) 10%, var(--pt-panel));
-  --pt-selected: color-mix(in srgb, var(--pt-accent) 17%, var(--pt-panel));
+  --pt-selected: var(--pt-selection, color-mix(in srgb, var(--pt-accent) 17%, var(--pt-panel)));
   --pt-control: min(8px, var(--pt-radius));
   --pwt-panel-background: var(--pt-panel) !important;
   --pwt-text-color: var(--pt-text) !important;
@@ -16,7 +16,7 @@
 body.x-body {
   color: var(--pt-text) !important;
   background-color: var(--pt-bg) !important;
-  scrollbar-color: var(--pt-line) transparent;
+  scrollbar-color: var(--pt-scroll) transparent;
   accent-color: var(--pt-accent);
 
   &,
@@ -108,6 +108,19 @@ body.x-body {
   }
   .x-tip .x-tip-body {
     background-color: transparent !important;
+  }
+  /* Floating chart tips live outside the chart. Size multiline tips from
+     their content before Ext positions them against the viewport edge. */
+  .x-tip:has(.x-tip-body br) {
+    width: max-content !important;
+    max-width: calc(100vw - 16px) !important;
+    height: auto !important;
+
+    .x-tip-body {
+      width: auto !important;
+      height: auto !important;
+      overflow-wrap: anywhere;
+    }
   }
   :is(.x-title-text, .x-btn-inner, .x-tab-inner, .x-column-header-text) {
     font-weight: 500 !important;
@@ -383,7 +396,7 @@ body.x-body {
 /* PVE desktop. Size controls through their normal padding so that Ext measures
    them when it lays out the workspace, including after a resize. */
 body.x-body {
-  --pt-hairline: color-mix(in srgb, var(--pt-text) 9%, var(--pt-panel));
+  --pt-hairline: var(--pt-border, color-mix(in srgb, var(--pt-text) 9%, var(--pt-panel)));
   --pt-key: color-mix(in srgb, var(--pt-accent) 78%, var(--pt-text));
   --pt-soft: color-mix(in srgb, var(--pt-accent) 12%, var(--pt-panel));
   --pt-depth: 0 2px 4px rgb(0 0 0 / 3%), 0 0 0 1px var(--pt-hairline);
@@ -499,7 +512,7 @@ body.x-body {
     padding: 5px 10px !important;
   }
   .x-tab-active {
-    background: var(--pt-soft) !important;
+    background: var(--pt-selection, var(--pt-soft)) !important;
   }
 
   /* Resource tree and section navigation */
@@ -530,7 +543,7 @@ body.x-body {
       padding-block: 6px;
     }
     .x-grid-item-selected {
-      background: var(--pt-soft) !important;
+      background: var(--pt-selection, var(--pt-soft)) !important;
       color: var(--pt-key) !important;
     }
   }
@@ -553,7 +566,7 @@ body.x-body {
       line-height: 26px;
     }
     .x-treelist-item-selected > .x-treelist-row {
-      background: var(--pt-soft) !important;
+      background: var(--pt-selection, var(--pt-soft)) !important;
       box-shadow: none;
     }
     .x-treelist-item-selected > .x-treelist-row :is(.x-treelist-item-text, .x-treelist-item-icon) {
@@ -617,6 +630,12 @@ body.x-body {
     }
     .x-progress-bar {
       border-radius: var(--pt-control);
+    }
+    .x-table-layout
+      tr:has(.pmx-itype-icon-processor)
+      .x-progress:not(.warning, .critical)
+      .x-progress-bar {
+      background: var(--pt-cpu) !important;
     }
     .x-table-layout
       tr:has(.pmx-itype-icon-memory)
@@ -717,7 +736,7 @@ body.x-body {
       margin-right: 4px;
     }
     [id^='pmxInfoWidget-']:has(.pmx-itype-icon-processor) {
-      --metric: var(--pt-accent);
+      --metric: var(--pt-cpu);
     }
     [id^='pmxInfoWidget-']:has(.pmx-itype-icon-memory) {
       --metric: var(--pt-memory);
@@ -936,7 +955,7 @@ body.x-body [id^='pveNodeStatus-'].x-panel-body {
       padding: 12px clamp(8px, 4cqw - 18px, 15px);
       background: color-mix(in srgb, var(--metric) 6%, var(--pt-panel));
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--metric) 14%, transparent);
-      --metric: var(--pt-accent);
+      --metric: var(--pt-cpu);
       &:has(.pmx-itype-icon-memory) {
         --metric: var(--pt-memory);
       }
@@ -1302,5 +1321,43 @@ body.x-body .x-panel-body[id^='pveNodeSummary-'] {
     .x-box-target > .x-component {
       height: auto !important;
     }
+  }
+}
+
+body.x-body {
+  .x-tree-panel[id^='pveResourceTree-'] {
+    &,
+    .x-panel-body,
+    .x-tree-view,
+    .x-grid-item:not(.x-grid-item-selected, .x-grid-item-over) {
+      background-color: var(--pt-sidebar) !important;
+    }
+    .x-tree-icon-custom:not(.running, .stopped, .offline, .paused, .warning, .critical) {
+      color: var(--pt-icons) !important;
+    }
+  }
+  :is(.x-tree-icon-custom, .x-grid-icon-custom) {
+    &.running {
+      color: var(--pt-running) !important;
+    }
+    &:is(.offline, .stopped) {
+      color: var(--pt-stopped) !important;
+      opacity: 1;
+    }
+    &.paused {
+      color: var(--pt-warn) !important;
+    }
+  }
+  :is(.qemu, .lxc).running::after {
+    color: var(--pt-running) !important;
+  }
+  :is(.qemu, .lxc).paused::after {
+    color: var(--pt-warn) !important;
+  }
+  .x-progress.warning .x-progress-bar {
+    background: var(--pt-warn) !important;
+  }
+  .x-progress.critical .x-progress-bar {
+    background: var(--pt-danger) !important;
   }
 }

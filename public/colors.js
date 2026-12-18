@@ -19,3 +19,44 @@ export function contrastRatio(first, second) {
   const b = luminance(second) + 0.05
   return Math.max(a, b) / Math.min(a, b)
 }
+
+// Optional palette slots follow the four base colours in saved themes and style URLs.
+export function resolveColors(colors, dark) {
+  const [bg, panel, accent, text, cpu, memory, disk, border] = colors
+  const line = mix(text, panel, 0.14)
+  return [
+    bg,
+    panel,
+    accent,
+    text,
+    cpu ?? accent,
+    memory ?? (dark ? '#ad91ff' : '#8056d5'),
+    disk ?? (dark ? '#42d49b' : '#13815c'),
+    border ?? line,
+    colors[8] ?? panel,
+    colors[9] ?? mix(accent, panel, 0.17),
+    colors[10] ?? (dark ? '#42d49b' : '#13815c'),
+    colors[11] ?? mix(text, panel, 0.65),
+    colors[12] ?? (dark ? '#ffbc60' : '#984d00'),
+    colors[13] ?? (dark ? '#ff8287' : '#b42335'),
+    colors[14] ?? mix(text, panel, 0.7),
+    colors[15] ?? border ?? line,
+  ]
+}
+
+export const defaultLayout = '111000'
+export const validLayout = value => typeof value === 'string' && /^[012]{4}[01]{2}$/.test(value)
+
+export function mix(first, second, weight) {
+  const b = rgb(second)
+  return (
+    '#' +
+    rgb(first)
+      .map((n, i) =>
+        Math.round(weight * n + (1 - weight) * b[i])
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  )
+}

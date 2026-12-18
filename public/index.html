@@ -102,6 +102,7 @@
           </button>
         </div>
         <section id="gallery">
+          <button class="plain" id="pin"></button>
           <div id="cards"></div>
         </section>
         <section id="editor" hidden>
@@ -110,6 +111,9 @@
             <button id="reset" class="plain"><i data-icon="rotate-ccw"></i>Reset</button>
           </div>
           <div id="colors"></div>
+          <div class="row extras">
+            <button id="random">Randomize</button><button id="duplicate"></button>
+          </div>
           <p id="warning" hidden>Low text contrast. Try a lighter or darker text color.</p>
           <div class="row">
             <label for="radius">Corner radius</label><output for="radius"></output>
@@ -122,7 +126,15 @@
             <option value="inter">Inter (if installed)</option>
             <option value="mono">Monospace</option>
           </select>
+          <details class="layout">
+            <summary>Layout and effects</summary>
+            <div id="layout"></div>
+          </details>
         </section>
+        <div class="row strip">
+          <button id="library">My themes</button><button class="plain" id="undo">Undo</button
+          ><button class="plain" id="redo">Redo</button>
+        </div>
       </aside>
       <section class="stage">
         <div class="workspace">
@@ -133,15 +145,33 @@
                 <i data-icon="monitor"></i>
                 <select id="screen" aria-label="Preview screen">
                   <option>Dashboard</option>
+                  <option>VM summary</option>
                   <option>Storage</option>
+                  <option>Network</option>
+                  <option>Dialog</option>
                   <option>Login</option>
                 </select>
                 <i data-icon="chevron-down"></i>
               </label>
+              <button id="inspect" aria-label="Preview options" title="Preview options">
+                <i data-icon="sliders-horizontal"></i>
+              </button>
               <button id="expand" aria-label="Expand preview" title="Expand preview">
                 <i data-icon="maximize-2"></i>
               </button>
             </div>
+          </div>
+          <div id="inspection" hidden>
+            <label><input type="checkbox" id="before" /> Approximate stock theme</label>
+            <label
+              >Vision
+              <select id="vision">
+                <option value="">Normal</option>
+                <option value="protan">Protanopia</option>
+                <option value="deutan">Deuteranopia</option>
+                <option value="tritan">Tritanopia</option>
+              </select></label
+            >
           </div>
           <div class="frame">
             <div id="preview" role="img" aria-label="Simulated Proxmox dashboard"></div>
@@ -157,6 +187,47 @@
       Proxmox Tweaks is an independent community project. It is not affiliated with, sponsored by,
       or endorsed by Proxmox Server Solutions GmbH.
     </footer>
+    <dialog id="collection" aria-labelledby="collection-title">
+      <div class="row">
+        <h2 id="collection-title">My themes</h2>
+        <button class="close plain" aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <p>Saved in this browser. Installation hosts stay private.</p>
+      <form id="save-theme" class="row">
+        <input
+          id="nickname"
+          placeholder="Theme name"
+          aria-label="Theme name"
+          maxlength="48"
+          required
+        /><button class="primary">Save</button>
+      </form>
+      <div id="saved"></div>
+      <div class="row">
+        <button id="import">Import JSON</button><button id="export">Export current</button>
+      </div>
+      <input type="file" accept=".json,application/json" id="file" hidden />
+      <p id="library-status" role="status"></p>
+    </dialog>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <filter id="protan">
+          <feColorMatrix
+            values=".152 1.053 -.205 0 0 .115 .786 .099 0 0 -.004 -.048 1.052 0 0 0 0 0 1 0"
+          />
+        </filter>
+        <filter id="deutan">
+          <feColorMatrix
+            values=".367 .861 -.228 0 0 .280 .673 .047 0 0 -.012 .043 .969 0 0 0 0 0 1 0"
+          />
+        </filter>
+        <filter id="tritan">
+          <feColorMatrix
+            values="1.256 -.077 -.179 0 0 -.078 .931 .147 0 0 .005 .691 .304 0 0 0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
     <dialog id="instructions" aria-labelledby="guide-title">
       <div class="row">
         <h2 id="guide-title">Install your theme</h2>
