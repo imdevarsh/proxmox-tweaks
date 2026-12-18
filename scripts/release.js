@@ -36,6 +36,8 @@ const sources = [
   'src/style.js',
   'tests/style.test.js',
   'src/worker.js',
+  'cloudflare.config.ts',
+  'wrangler.config.ts',
   'wrangler.jsonc',
   ...[...files.keys()].map(file => 'public/' + file),
 ]

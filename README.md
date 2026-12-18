@@ -110,11 +110,11 @@ run the following commands for a manual deployment to your Cloudflare account.
 
 ```sh
 pnpm run deploy --dry-run
-pnpm exec wrangler login
+pnpm exec cf auth login
 pnpm run deploy
 ```
 
-Wrangler prints the public URL. Use the same Worker name for subsequent
+Cloudflare CLI prints the public URL. Use the same Worker name for subsequent
 deployments so existing Stylus URLs continue to work. No GitHub integration,
 database, Proxmox credentials or environment files are required. The Worker
 serves static files from a generated directory and handles the dynamic CSS

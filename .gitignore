@@ -7,5 +7,6 @@ __pycache__/
 dist/
 node_modules/
 .wrangler/
+.cloudflare/
 .dev.vars*
 .generated/
