@@ -1,5 +1,21 @@
 # Proxmox Tweaks
 
+## 1.1.0
+
+### Minor Changes
+
+- d681157: Add optional resource, navigation and status colors, layout controls, saved themes, JSON import and export, favorites, undo and redo, palette generation, contrast suggestions and expanded preview options.
+
+### Patch Changes
+
+- 05cdfdd: Replace the studio wrench icon with orange sliders in the header and favicon, and refresh the README screenshot.
+
+  Move the project affiliation disclaimer from the installation dialog to the studio footer and add a Star on GitHub button to the header.
+
+  Remove the preview frame and panel shadows in both studio appearances.
+
+- d681157: Keep multiline chart tooltips from changing width as the pointer approaches the edge of the screen.
+
 ## 1.0.0
 
 - Choose from 17 presets, customize colors and typography, and preview changes before installing with Stylus.
