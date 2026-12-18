@@ -1,3 +1,5 @@
+import { normalizeHost, parseAddress, splitTarget, validTarget, targetRule } from './targets.js'
+
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
@@ -29,11 +31,6 @@ function luminance(color) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 const scheme = (colors) => (luminance(colors[1]) < 0.35 ? 'dark' : 'light')
-function validHost(value) {
-  if (!/^[a-z0-9][a-z0-9.-]*(?::[0-9]{1,5})?$/.test(value)) return false
-  const [host, port] = value.split(':')
-  return host.length <= 253 && (!port || (+port > 0 && +port < 65536))
-}
 function palette(name, tone) {
   const colors = scheme(presets[name]) === tone ? presets[name] : variants[name]
   return { name, colors: [...colors] }
@@ -51,7 +48,7 @@ function restore() {
     const { radius, font, target } = data
     if (typeof font === 'string' && Object.hasOwn(fonts, font) &&
         Number.isInteger(radius) && radius >= 0 && radius <= 12 &&
-        typeof target === 'string' && validHost(target)) {
+        typeof target === 'string' && validTarget(target)) {
       // A previously saved single palette should keep its original appearance.
       if (validPalette(data)) {
         const active = scheme(data.colors)
@@ -200,39 +197,114 @@ $('#reset').onclick = () => {
   state.radius = initial.radius
   render()
 }
-const host = $('#host')
-function changeHost() {
-  const custom = $('#target').value === 'custom'
-  $('#address').hidden = !custom
-  const value = host.value
-    .trim()
-    .toLowerCase()
-    .replace(/^https:\/\//, '')
-    .replace(/\/$/, '')
-    .replace(/:443$/, '')
-  const invalid = custom && (!validHost(value) || value === 'standard')
-  host.setCustomValidity(invalid ? 'Enter a valid HTTPS hostname and optional port.' : '')
-  if (!invalid) state.target = custom ? value : 'standard'
+const hosts = $('#hosts')
+const standardToggle = $('#standard')
+const targetToggle = $('#target')
+const scopeDialog = $('#scope')
+function updateWarning() {
+  $('#http-warning').hidden = !all('.protocol').some(select => select.value === 'http')
+}
+function updateRows() {
+  updateWarning()
+  const rows = all('.host-row')
+  rows.forEach((row, index) => {
+    const input = row.querySelector('input')
+    const select = row.querySelector('select')
+    select.setAttribute('aria-label', 'Protocol for host ' + (index + 1))
+    select.disabled = !targetToggle.checked
+    input.id = index ? 'host-' + index : 'host'
+    input.setAttribute('aria-label', 'Host ' + (index + 1) + ' and optional port')
+    input.disabled = !targetToggle.checked
+    input.setCustomValidity('')
+    const remove = row.querySelector('button')
+    remove.hidden = rows.length === 1
+    remove.setAttribute('aria-label', 'Remove host ' + (index + 1))
+  })
+}
+function addHost(value) {
+  const row = $('#host-row').content.firstElementChild.cloneNode(true)
+  const input = row.querySelector('input')
+  const select = row.querySelector('select')
+  const entry = splitTarget(value)
+  select.value = entry.protocol
+  input.value = entry.host
+  input.oninput = () => {
+    const pasted = parseAddress(input.value)
+    if (!pasted) return
+    select.value = pasted.protocol
+    input.value = pasted.host
+  }
+  row.querySelector('button').onclick = () => {
+    const next = row.nextElementSibling || row.previousElementSibling
+    row.remove()
+    updateRows()
+    next.querySelector('input').focus()
+  }
+  hosts.append(row)
+  return input
+}
+$('#add-host').onclick = () => {
+  const input = addHost('')
+  updateRows()
+  input.focus()
+}
+hosts.oninput = () => {
+  updateWarning()
+  for (const input of all('.host')) input.setCustomValidity('')
+}
+function showTarget() {
+  $('#continue').disabled = !standardToggle.checked && !targetToggle.checked
+  $('#address').hidden = !targetToggle.checked
+  updateRows()
+}
+let installing
+function chooseTarget(install) {
+  installing = install
+  $('#instructions').close()
+  const entries = state.target.split(',')
+  standardToggle.checked = entries[0] === 'standard'
+  if (standardToggle.checked) entries.shift()
+  targetToggle.checked = entries.length > 0
+  hosts.replaceChildren()
+  for (const value of targetToggle.checked ? entries : ['']) addHost(value)
+  showTarget()
+  $('#privacy').hidden = !install
+  $('#continue').textContent = install ? 'Continue to Stylus' : 'View CSS'
+  scopeDialog.showModal()
+}
+for (const button of all('.install')) button.onclick = () => chooseTarget(true)
+$('#code').onclick = () => chooseTarget(false)
+standardToggle.onchange = showTarget
+targetToggle.onchange = () => {
+  showTarget()
+  if (targetToggle.checked) $('#host').focus()
+}
+function applyTarget(install) {
+  if (!standardToggle.checked && !targetToggle.checked) return
+  const domains = new Set()
+  if (standardToggle.checked) domains.add('standard')
+  if (targetToggle.checked) {
+    for (const input of all('.host')) {
+      const value = normalizeHost(input.value, input.closest('.host-row').querySelector('select').value)
+      if (!value || domains.has(value)) {
+        input.setCustomValidity(value ? 'This domain is already listed.' : 'Enter a valid hostname and optional port.')
+        input.reportValidity()
+        return
+      }
+      domains.add(value)
+    }
+  }
+  state.target = [...domains].join(',')
   render()
+  scopeDialog.close()
+  if (install) window.open(stylePath(state.target), '_blank', 'noopener')
+  else viewCSS()
 }
-$('#target').onchange = changeHost
-host.oninput = changeHost
-function ready() {
-  if (host.validity.valid) return true
-  if ($('#instructions').open) $('#instructions').close()
-  edit(true)
-  host.reportValidity()
-  return false
+$('#scope form').onsubmit = event => {
+  event.preventDefault()
+  applyTarget(installing)
 }
-all('.install').forEach(
-  (link) =>
-    (link.onclick = (e) => {
-      if (!ready()) return e.preventDefault()
-      if (state.target !== 'standard' && !confirm(
-        'Send ' + state.target + ' to this studio for installation and updates? Cancel and use View CSS to keep it private.'
-      )) e.preventDefault()
-    }),
-)
+$('#private-css').onclick = () => applyTarget(false)
 
 // The studio follows the selected theme until the user chooses an appearance.
 let appearance
@@ -264,7 +336,7 @@ $('#appearance').onclick = () => {
 function render() {
   paintStudio()
   renderCards()
-  const { radius, font, target, policy, active } = state
+  const { radius, font, policy, active } = state
   const { name, colors } = current()
   $('#policy').value = policy
   $('#pair').hidden = policy !== 'auto'
@@ -311,10 +383,6 @@ function render() {
   $('#radius').value = radius
   $('output').textContent = radius + 'px'
   $('#font').value = font
-  const encode = tone => state[tone].colors.map(c => c.slice(1)).join('-')
-  const palettes = policy === 'auto' ? encode('light') + '/' + encode('dark') : encode(active)
-  const path = `/styles/${policy}/${palettes}/${radius}/${font}/${target}/proxmox-tweaks.user.css`
-  for (const el of all('.install')) el.href = path
   const data = encodeURIComponent(JSON.stringify(state))
   try {
     localStorage.setItem('theme', data)
@@ -323,15 +391,17 @@ function render() {
   }
   if (location.hash) history.replaceState(null, '', '#' + sharedTheme())
 }
+function stylePath(target) {
+  const { policy, active, radius, font } = state
+  const encode = tone => state[tone].colors.map(c => c.slice(1)).join('-')
+  const palettes = policy === 'auto' ? encode('light') + '/' + encode('dark') : encode(active)
+  return `/styles/${policy}/${palettes}/${radius}/${font}/${target}/proxmox-tweaks.user.css`
+}
 function sharedTheme() {
   return encodeURIComponent(JSON.stringify({ ...state, target: 'standard' }))
 }
 function load() {
   state = restore()
-  $('#target').value = state.target === 'standard' ? 'standard' : 'custom'
-  $('#address').hidden = state.target === 'standard'
-  host.value = state.target === 'standard' ? '' : state.target
-  host.setCustomValidity('')
   render()
 }
 window.onhashchange = load
@@ -353,21 +423,19 @@ async function copy(value, message) {
   }
 }
 $('#share').onclick = () => {
-  if (ready())
-    copy(location.origin + location.pathname + '#' + sharedTheme(), 'Theme link copied')
+  copy(location.origin + location.pathname + '#' + sharedTheme(), 'Theme link copied')
 }
 $('#guide').onclick = () => $('#instructions').showModal()
-$('#code').onclick = async () => {
-  if (!ready()) return
-  const url = $('.install').href
+async function viewCSS() {
+  const url = stylePath('standard')
   const target = state.target
   try {
-    const res = await fetch(url.replace('/' + target + '/proxmox-tweaks.user.css', '/standard/proxmox-tweaks.user.css'))
+    const res = await fetch(url)
     if (!res.ok) throw Error()
     let css = await res.text()
-    if (url !== $('.install').href || !host.validity.valid) return
+    if (url !== stylePath('standard') || target !== state.target || scopeDialog.open) return
     if (target !== 'standard') {
-      css = css.replace('regexp("https://[^/]+:8006/.*")', 'url-prefix("https://' + target + '/")')
+      css = css.replace(targetRule('standard'), targetRule(target))
     }
     $('#download').href = URL.createObjectURL(new Blob([css], { type: 'text/css' }))
     $('textarea').value = css

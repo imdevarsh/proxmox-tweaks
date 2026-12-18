@@ -1,6 +1,8 @@
+import { runInNewContext } from 'node:vm'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { files, loadTheme, read } from './assets.js'
+import { normalizeHost, targetRule } from './public/targets.js'
 import { luminance, styleResponse } from './style.js'
 
 const theme = loadTheme()
@@ -87,4 +89,83 @@ test('fixed appearances ignore Proxmox and OS preferences', async () => {
     assert.ok(css.includes('color-scheme: ' + tone))
     assert.doesNotMatch(css, /theme-proxmox-dark|prefers-color-scheme/)
   }
+})
+
+test('one installation covers exactly the selected machines, including private exports', async () => {
+  const target = 'pve1.example.com,pve2.example.com,192.168.1.100:8443'
+  const url = path(undefined, 12, 'system', target)
+  const response = styleResponse(theme, url, 'GET')
+  assert.equal(response.status, 200)
+  assert.equal(styleResponse(theme, url, 'HEAD').status, 200)
+  const css = await response.text()
+  assert.ok(css.includes('@-moz-document url-prefix("https://pve1.example.com/"), ' +
+    'url-prefix("https://pve2.example.com/"), url-prefix("https://192.168.1.100:8443/") {'))
+  assert.ok(!css.includes(targetRule('standard')))
+  const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
+  assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
+})
+
+test('normalize equivalent domains and reject malformed or duplicate lists', () => {
+  assert.equal(normalizeHost(' HTTPS://PVE.example:443/ '), 'pve.example')
+  assert.equal(normalizeHost('pve.example:08443'), 'pve.example:8443')
+  for (const target of ['pve,pve', 'pve,', ',pve', 'a,,b', 'a,b:65536', 'a,b:0',
+    'a,standard', 'a,b:443', 'a,b..example', 'a,b/path']) {
+    assert.ok(styleResponse(theme, path(undefined, 12, 'system', target), 'GET').status >= 400, target)
+  }
+})
+
+test('mixed protocols match exact origins and preserve private export rules', async () => {
+  const target = 'pve.example,http~pve.example,http~192.168.1.100:8080'
+  const css = await styleResponse(theme, path(undefined, 12, 'system', target), 'GET').text()
+  assert.ok(css.includes('@-moz-document url-prefix("https://pve.example/"), ' +
+    'url-prefix("http://pve.example/"), url-prefix("http://192.168.1.100:8080/") {'))
+  const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
+  assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
+  assert.equal(normalizeHost('HTTP://PVE.example:80/path?token=secret#tab'), 'http~pve.example')
+  assert.equal(normalizeHost('pve.example:443', 'http'), 'http~pve.example:443')
+  assert.equal(normalizeHost('https://pve.example:443/', 'http'), 'pve.example')
+  assert.equal(normalizeHost('http://user:password@pve.example'), null)
+  for (const bad of ['http~', 'ftp~pve', 'http~pve:0', 'http~pve,http~pve', 'http~http~pve']) {
+    assert.ok(styleResponse(theme, path(undefined, 12, 'system', bad), 'GET').status >= 400)
+  }
+})
+
+test('port 8006 coverage can be combined with custom HTTP and HTTPS hosts', async () => {
+  const target = 'standard,pve.example,http~lab:8080'
+  const response = styleResponse(theme, path(undefined, 12, 'system', target), 'GET')
+  assert.equal(response.status, 200)
+  const css = await response.text()
+  assert.ok(css.includes('@-moz-document regexp("https://[^/]+:8006/.*"), ' +
+    'url-prefix("https://pve.example/"), url-prefix("http://lab:8080/") {'))
+  const base = await styleResponse(theme, path(undefined, 12, 'system'), 'GET').text()
+  assert.equal(base.replace(targetRule('standard'), targetRule(target)), css)
+  for (const bad of ['', 'standard,', 'standard,standard', 'standard,pve,pve']) {
+    assert.ok(styleResponse(theme, path(undefined, 12, 'system', bad), 'GET').status >= 400)
+  }
+})
+
+test('studio sets appearance before loading CSS or waiting for presets', () => {
+  const html = read('public/index.html').toString()
+  const head = html.split('<link rel="stylesheet"')[0]
+  const script = head.match(/<script>([\s\S]*?)<\/script>/)[1]
+  const encode = theme => encodeURIComponent(JSON.stringify(theme))
+  const light = encode({ active: 'light' })
+  const dark = encode({ active: 'dark' })
+  function firstPaint(storage, hash = '') {
+    const classes = new Set()
+    runInNewContext(script, {
+      document: { documentElement: { classList: classes } },
+      location: { hash },
+      localStorage: { getItem: key => storage[key] },
+    })
+    return classes.has('light')
+  }
+  assert.equal(firstPaint({ appearance: 'light', theme: dark }), true)
+  assert.equal(firstPaint({ appearance: 'dark' }, '#' + light), false)
+  assert.equal(firstPaint({ theme: light }), true)
+  assert.equal(firstPaint({ theme: light }, '#' + dark), false)
+  assert.equal(firstPaint(null, '#' + light), true)
+  assert.equal(firstPaint({ theme: encode({ colors: theme.presets.Glacier }) }), true)
+  assert.equal(firstPaint(null), false)
+  assert.equal(firstPaint({}, '#%'), false)
 })

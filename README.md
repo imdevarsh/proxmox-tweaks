@@ -46,11 +46,14 @@ node server.js
    The studio follows the palette's light or dark appearance by default. The
    sun or moon button in the header sets a separate preference for the studio
    without changing the installed style or shared theme.
-3. By default the style matches HTTPS pages on port 8006 and targets the Ext JS
-   desktop UI. For a reverse proxy or a single instance, choose **Customize →
-   Apply to → Specific HTTPS host** and enter a host such as `pve.example.com`
-   or `pve.example.com:8443`.
-4. Click **Install with Stylus**, confirm **Install style** and reload Proxmox.
+3. Click **Install with Stylus**. By default the style matches HTTPS pages on port 8006 and targets the Ext JS
+   desktop UI. Enable **Custom hosts** alongside the default or turn off
+   **Port 8006** to limit the theme to your list. Enter
+   a host such as `pve.example.com` or `192.168.1.100:8443`. Use **Add another host**
+   to cover multiple machines with one installation. Each row defaults to HTTPS.
+   Select HTTP for an unencrypted connection or paste a URL to detect its protocol.
+   The theme applies to the entire origin, ignoring the pasted path, query and fragment.
+4. Click **Continue to Stylus**, confirm **Install style** and reload Proxmox.
    Choose **Reinstall style** to replace an existing theme. You can also use
    **View CSS** to copy or download the full UserCSS file.
 

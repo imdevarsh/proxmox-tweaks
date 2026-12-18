@@ -1,3 +1,5 @@
+import { targetRule, validTarget } from './public/targets.js'
+
 const fonts = {
   geist: '"PT Geist", system-ui, sans-serif',
   system: 'system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -68,7 +70,6 @@ export function usercss(theme, colors, radius, font, target, mode = 'fixed', nig
 ${root}:has(${link}[media*="prefers-color-scheme"]) ${nightVars}}
 `
   }
-  const rule = target === 'standard' ? 'regexp("https://[^/]+:8006/.*")' : `url-prefix("https://${target}/")`
   return `/* ==UserStyle==
 @name         Proxmox Tweaks
 @namespace    github.com/imdevarsh/proxmox-tweaks
@@ -77,7 +78,7 @@ ${root}:has(${link}[media*="prefers-color-scheme"]) ${nightVars}}
 @description  Proxmox VE • ${name} theme
 ==/UserStyle== */
 
-@-moz-document ${rule} {
+@-moz-document ${targetRule(target)} {
 ${palette}${theme.rules}${font === 'geist' ? theme.geist : ''}
 }
 `
@@ -85,14 +86,13 @@ ${palette}${theme.rules}${font === 'geist' ? theme.geist : ''}
 
 export function styleResponse(theme, path, method) {
   if (!['GET', 'HEAD'].includes(method)) return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}})
-  const match = /^\/styles\/(?:(auto|light|dark)\/)?([a-f0-9-]{27})(?:\/([a-f0-9-]{27}))?\/(\d{1,2})\/([a-z]+)\/([a-z0-9][a-z0-9.-]{0,252}(?::\d{1,5})?)\/proxmox-tweaks\.user\.css$/.exec(path)
+  const match = /^\/styles\/(?:(auto|light|dark)\/)?([a-f0-9-]{27})(?:\/([a-f0-9-]{27}))?\/(\d{1,2})\/([a-z]+)\/([a-z0-9.,:~-]+)\/proxmox-tweaks\.user\.css$/.exec(path)
   if (!match) return new Response(null, {status: 404})
   const [, mode, palette, night, radius, font, target] = match
   const valid = /^(?:[0-9a-f]{6}-){3}[0-9a-f]{6}$/
   if (!valid.test(palette) || (mode === 'auto' ? !night || !valid.test(night) : night))
     return new Response(null, {status: 400})
-  const port = target.split(':')[1]
-  if (+radius > 12 || !Object.hasOwn(fonts, font) || (port && (+port < 1 || +port > 65535)))
+  if (+radius > 12 || !Object.hasOwn(fonts, font) || !validTarget(target))
     return new Response(null, {status: 400})
   const decode = value => value.split('-').map(c => '#' + c)
   return new Response(method === 'HEAD' ? null : usercss(theme, decode(palette), +radius, font, target, mode, night && decode(night)), {

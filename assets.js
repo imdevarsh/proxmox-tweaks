@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 
 export const files = new Map([
+  ['targets.js', 'text/javascript'],
   ['index.html', 'text/html'], ['studio.css', 'text/css'], ['studio.js', 'text/javascript'],
   ['variants.json', 'application/json'], ['presets.json', 'application/json'], ['icons.svg', 'image/svg+xml'], ['logo.svg', 'image/svg+xml'],
   ['aurora.svg', 'image/svg+xml'], ['geist.woff2', 'font/woff2'],

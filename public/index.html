@@ -10,6 +10,36 @@
     <title>Proxmox Tweaks</title>
     <link rel="icon" href="/logo.svg" />
     <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Set the studio appearance before CSS paints, while the preset files load.
+      (() => {
+        let mode
+        try {
+          mode = localStorage.getItem('appearance')
+        } catch {
+          // Shared links still work when storage is disabled.
+        }
+        if (!mode) {
+          try {
+            const saved = location.hash.slice(1) || localStorage.getItem('theme')
+            if (!saved) return
+            const theme = JSON.parse(decodeURIComponent(saved))
+            mode = theme.active
+            // Legacy single-palette links infer appearance from panel luminance.
+            if (!mode && theme.colors) {
+              const [r, g, b] = theme.colors[1].slice(1).match(/../g).map(hex => {
+                const n = parseInt(hex, 16) / 255
+                return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4
+              })
+              if (0.2126 * r + 0.7152 * g + 0.0722 * b >= 0.35) mode = 'light'
+            }
+          } catch {
+            // Invalid links and unavailable storage use the default dark preset.
+          }
+        }
+        if (mode === 'light') document.documentElement.classList.add('light')
+      })()
+    </script>
     <link rel="stylesheet" href="/studio.css" />
     <script type="module" src="/studio.js"></script>
   </head>
@@ -22,9 +52,7 @@
           <i data-icon="book-open"></i><span>Install guide</span>
         </button>
         <button id="code" aria-label="View CSS"><i data-icon="code-xml"></i><span>View CSS</span></button>
-        <a class="button primary install" aria-label="Install with Stylus" target="_blank" rel="noopener"
-          ><i data-icon="download"></i><span>Install<span class="long"> with Stylus</span></span></a
-        >
+        <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog"><i data-icon="download"></i><span>Install<span class="long"> with Stylus</span></span></button>
       </nav>
     </header>
     <main>
@@ -69,21 +97,6 @@
             <option value="inter">Inter (if installed)</option>
             <option value="mono">Monospace</option>
           </select>
-          <label for="target">Apply to</label>
-          <select id="target">
-            <option value="standard">HTTPS on port 8006</option>
-            <option value="custom">Specific HTTPS host</option>
-          </select>
-          <div id="address" hidden>
-            <input
-              id="host"
-              aria-label="Host and optional port"
-              placeholder="pve.example.com:8006"
-              spellcheck="false"
-              autocomplete="off"
-            />
-            <p>Direct installs send this hostname to the studio for installation and updates. Use View CSS to copy or download privately. Shared links omit the host.</p>
-          </div>
         </section>
       </aside>
       <section class="stage">
@@ -130,17 +143,51 @@
         <li>
           Choose a preset. Follow Proxmox uses your Proxmox color theme, including the system setting in Auto.
           Use the sun and moon tabs to preview each variant. Uncheck the shared preset to mix two themes.
-          Under Customize, set a specific host if you use a reverse proxy or a different port.
         </li>
-        <li>Click <b>Install with Stylus</b> and confirm in the new tab. Reload Proxmox VE.</li>
+        <li>Click <b>Install with Stylus</b>. Choose <b>Custom hosts</b> to list one or more HTTP or HTTPS hosts, each with an optional port. Turn off <b>Port 8006</b> to use only those hosts.</li>
+        <li>Click <b>Continue to Stylus</b> and confirm in the new tab. Reload Proxmox VE.</li>
       </ol>
       <p>
         If the file opens as text, use View CSS to copy it into a new Stylus UserCSS style. To switch themes,
         select <b>Reinstall style</b> in Stylus.
       </p>
-      <a class="button primary install" aria-label="Install with Stylus" target="_blank" rel="noopener"
-        ><i data-icon="download"></i>Install with Stylus</a
-      >
+      <button class="primary install" aria-label="Install with Stylus" aria-haspopup="dialog"><i data-icon="download"></i>Install with Stylus</button>
+    </dialog>
+    <dialog id="scope" aria-labelledby="scope-title">
+      <form method="dialog">
+        <h2 id="scope-title">Where should this theme apply?</h2>
+        <label class="choice">
+          <span>Port 8006<small>Apply to every HTTPS host on this port.</small></span>
+          <input type="checkbox" role="switch" id="standard" checked />
+        </label>
+        <label class="choice">
+          <span>Custom hosts<small>Choose individual HTTP or HTTPS hosts.</small></span>
+          <input type="checkbox" role="switch" id="target" aria-controls="address" />
+        </label>
+        <div id="address" hidden>
+          <label for="host">Hosts with optional ports</label>
+          <div id="hosts"></div>
+          <template id="host-row">
+            <div class="host-row">
+              <select class="protocol">
+                <option value="https">HTTPS</option>
+                <option value="http">HTTP</option>
+              </select>
+              <input class="host" placeholder="pve.example.com:8443" autocapitalize="none"
+                spellcheck="false" autocomplete="off" />
+              <button type="button" class="button">×</button>
+            </div>
+          </template>
+          <button type="button" id="add-host" class="plain">+ Add another host</button>
+          <p id="http-warning" role="status" hidden>HTTP is unencrypted. Anyone who can intercept the connection can read your login details.</p>
+          <p id="privacy">Installation and updates send the listed hostnames to the studio.
+            <button type="button" id="private-css">View CSS</button> to copy or download privately.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="button close">Cancel</button>
+          <button class="primary" id="continue">Continue to Stylus</button>
+        </div>
+      </form>
     </dialog>
     <dialog id="source" aria-labelledby="source-title">
       <div class="row">
